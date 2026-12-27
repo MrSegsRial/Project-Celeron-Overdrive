@@ -1,0 +1,42 @@
+package dev.mrsegsrial.overdrive;
+
+import dev.mrsegsrial.overdrive.core.Bootstrap;
+import dev.mrsegsrial.overdrive.core.PatchRegistry;
+import dev.mrsegsrial.overdrive.watchdog.Watchdog;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.fml.common.*;
+import net.minecraftforge.fml.common.event.*;
+
+@Mod(modid = "celeronoverdrive", name = "Celeron Overdrive", version = "0.0.1",
+     acceptedMinecraftVersions = "[1.12.2]", acceptableRemoteVersions = "*")
+public final class Overdrive {
+    public interface SideSetup { void install(Watchdog watchdog); }
+    public static class ServerSetup implements SideSetup {
+        public void install(Watchdog watchdog) { }
+    }
+
+    @SidedProxy(clientSide = "dev.mrsegsrial.overdrive.client.Diagnostics",
+                serverSide = "dev.mrsegsrial.overdrive.Overdrive$ServerSetup")
+    public static SideSetup side;
+    private Watchdog watchdog;
+
+    @Mod.EventHandler public void setup(FMLPreInitializationEvent event) {
+        Compatibility compatibility = new Compatibility();
+        Adapters.install(compatibility);
+        watchdog = new Watchdog(compatibility);
+        MinecraftForge.EVENT_BUS.register(watchdog);
+        side.install(watchdog);
+    }
+
+    @Mod.EventHandler public void ready(FMLLoadCompleteEvent event) {
+        for (PatchRegistry.Entry e : Bootstrap.registry.snapshot())
+            Bootstrap.LOG.info("{} {} ({})", e.id, e.state, e.reason);
+        Bootstrap.complete();
+    }
+
+    @Mod.EventHandler public void start(FMLServerStartingEvent event) {
+        event.registerServerCommand(new BenchmarkCommand(watchdog));
+    }
+
+    @Mod.EventHandler public void stop(FMLServerStoppedEvent event) { watchdog.disconnect(); }
+}

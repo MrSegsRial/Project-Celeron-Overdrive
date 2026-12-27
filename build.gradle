@@ -1,0 +1,72 @@
+plugins { id 'java' }
+
+group = 'dev.mrsegsrial'
+version = '0.0.1'
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+repositories { mavenCentral() }
+
+// Build directly in Forge's production SRG namespace. Remap only cached build
+// inputs. Neither the game nor any library is copied into the distributable.
+def cache = file('.gradle/overdrive')
+def mc = 'https://libraries.minecraft.net/'
+def forge = 'https://maven.minecraftforge.net/'
+def fv = '1.12.2-14.23.5.2860'
+def artifacts = [
+    'client.jar': ['https://piston-data.mojang.com/v1/objects/0f275bc1547d01fa5f56ba34bdc87d981ee12daf/client.jar','8ada07da5ee77dad3527bd7278fbd05ee1fc8a597813b216a871a2d7d64cc64f'],
+    'forge.jar': [forge+"net/minecraftforge/forge/$fv/forge-$fv-universal.jar",'cd3fbf85d7ca744507fd6a37a41b90122d43e616a4f8962332b1b658655e8a64'],
+    'mappings.zip': [forge+'de/oceanlabs/mcp/mcp/1.12.2/mcp-1.12.2-srg.zip','bea27218818448851594889bf7d984df614ffc698bbe41599dd6237d627e3782'],
+    'remapper.jar': ['https://repo.maven.apache.org/maven2/net/md-5/SpecialSource/1.11.4/SpecialSource-1.11.4-shaded.jar','e2cab24b1c12400ad73b15972bb21e4273a0dc7081c8b3c136ddfdd824c78518'],
+    'launch.jar': [mc+'net/minecraft/launchwrapper/1.12/launchwrapper-1.12.jar','57f402b626d16cc2705bf2a37add7adbb074f0ca3b3102fa6e23aa303dae682f'],
+    'lwjgl.jar': [mc+'org/lwjgl/lwjgl/lwjgl/2.9.4-nightly-20150209/lwjgl-2.9.4-nightly-20150209.jar','833e721817f70d1445eec13d8ce5a86e12af70efac5014356302e2bbc68b3fe2']
+]
+tasks.register('prepareForge') {
+    inputs.property('artifacts', artifacts)
+    outputs.files(['client-srg.jar','forge-srg.jar','launch.jar','lwjgl.jar'].collect { new File(cache,it) })
+    doLast {
+        cache.mkdirs()
+        artifacts.each { name, spec ->
+            File dest = new File(cache,name)
+            def digest = { java.security.MessageDigest.getInstance('SHA-256').digest(dest.bytes).encodeHex().toString() }
+            if (!dest.exists() || digest() != spec[1]) {
+                def conn = new URI(spec[0]).toURL().openConnection()
+                conn.connectTimeout = 30000
+                conn.readTimeout = 120000
+                conn.inputStream.withCloseable { stream -> dest.withOutputStream { it << stream } }
+                if (digest() != spec[1]) throw new GradleException("Checksum mismatch for $name")
+            }
+        }
+        copy { from zipTree(new File(cache,'mappings.zip')); include 'joined.srg'; into cache }
+        ['client','forge'].each { base ->
+            javaexec {
+                workingDir cache
+                classpath = files(new File(cache,'remapper.jar'))
+                mainClass = 'net.md_5.specialsource.SpecialSource'
+                maxHeapSize = '512m'
+                args '-q','-i',base+'.jar','-o',base+'-srg.jar','-m','joined.srg'
+            }
+        }
+    }
+}
+configurations { game; compileOnly.extendsFrom game; testImplementation.extendsFrom game }
+dependencies {
+    game files(tasks.named('prepareForge'))
+    game 'org.ow2.asm:asm-debug-all:5.2'
+    game 'com.google.code.gson:gson:2.8.0'
+    game 'com.google.guava:guava:21.0'
+    game 'org.apache.logging.log4j:log4j-api:2.17.2'
+    testImplementation 'junit:junit:4.13.2'
+}
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    if (JavaVersion.current().isJava9Compatible()) options.release = 8
+}
+jar {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+    manifest.attributes('FMLCorePlugin': 'dev.mrsegsrial.overdrive.core.Bootstrap',
+                        'FMLCorePluginContainsFMLMod': 'true',
+                        'Implementation-Version': project.version)
+}
