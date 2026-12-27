@@ -19,7 +19,7 @@ Any rewrite of the clone pattern, backing field access or target instruction pat
 
 The report checks Forge IDs or selected classpath resources for OptiFine, FoamFix, VanillaFix, BetterFPS, Phosphor, VintageFix, CensoredASM / LoliASM, AI Improvements, Universal Tweaks, Nothirium and MixinBooter. Presence alone does not disable a patch. Shaded, renamed or transformed projects may escape detection. No pairwise mod compatibility certification has been performed.
 
-## Inactive FORGEHEART definitions
+## Other FORGEHEART investigations
 
 These are investigation ideas only. A shared ID such as `gregtech` cannot identify a fork reliably. Require a tested version and a matching target fingerprint before adding support.
 
@@ -38,3 +38,17 @@ These are investigation ideas only. A shared ID such as `gregtech` cannot identi
 | OpenComputers | opencomputers | Component enumeration | Addresses and signal order |
 
 Before implementation, inspect licensed source for the exact build, reproduce the cost, verify behavior against an unmodified baseline, and record supported versions. No third-party optimization code or content mods are bundled.
+
+## Additional patch inventory since Awakening
+
+All require Forge 14.23.5.2860 and a matching method fingerprint. Use patch.<id>=false and restart to veto any single patch. Each replaces a private read-only enum iteration or length query with one class-local snapshot. Mods that extend enums at runtime should disable the affected patch. See the benchmark report for combined measurements.
+
+| ID | Minimum | Exact target | Scope and validation |
+|---|---|---|---|
+| void.raw_light | SAFE | World.func_175638_a | Neighbor light scan. Lamp digest comparison |
+| void.light_removal | SAFE | World.func_180500_c | Removal flood fill. Same order and lamp checks |
+| chronos.equipment | BALANCED | EntityLivingBase.func_70071_h_ | Slot iteration. Armor stand equipment checks |
+| forgeheart.mek_types | BALANCED | mekanism.common.block.states.BlockStateMachine$MachineType.get(MachineBlock,int) | Only 1.12.2-9.8.3.390. 80 lookups and powered smelters |
+| spectre.quad_bounds | OVERDRIVE | BlockModelRenderer.func_187494_a | Client only. Length query, transformed instruction checks |
+
+Mekanism's basic machine update checks its machine type when disabled blocks are destroyed. The metadata lookup clones a 39-entry array. The patch keeps the scan and first-match behavior. No recipe, transport, fluid or energy code changes. GregTech CEu already caches recipe state and some facing lookups. AE2 grid storage depends on live invalidation. No additional cache was justified. Secondary adapters remain inactive.

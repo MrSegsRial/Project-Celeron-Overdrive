@@ -29,3 +29,15 @@ The client ran at 854×480 under a virtual X display with software rendering, a 
 ## Still unverified
 
 No N4020 / UHD 600 hardware run, large industrial pack, long soak, graphics-driver comparison, authenticated multiplayer client connection or multi-coremod launch matrix has been tested. No performance gain or third-party machine equivalence is claimed. Compare controlled runs using the README procedure.
+
+## Reclamation recovery
+
+The original workspace survived. All 16 tests passed on the Java 8 build. The original six-way allocation comparison was regenerated from raw reports. The extra 1536 MiB lamp and armor stand runs matched across Forge, SAFE and BALANCED. The dedicated console produced timed and manual exports with the raw light veto and a previous properties file. The client opened an Awakening save. F8, timed F9 and closure export worked. The client reports here predate the final BetterFPS marker and renderer fingerprint corrections. The corrected launch recognized BetterFPS 1.4.8 and applied quad bounds.
+
+A first reload compared the last sample to a later save. Forge finished queued ticks after shutdown was requested. The corrected observer measures at server stopping. The 1,000 smelters matched on reload at age 291 with 1,600 ingots and 5,450,000 J remaining. An initial mixed test used the wrong GT tier index and a subsequent run hit the 60-second watchdog under concurrent load. Both failures are excluded from performance comparisons.
+
+## Known limitations
+
+No physical N4020 test, full pack, authenticated multiplayer, prolonged soak, network topology, fluid, multiblock or autocrafting validation. Sampling is optional and can significantly affect results. See the benchmark report for regressions.
+
+The isolated mixed retry passed with Mekanism 9.8.3.390, GTCEu 2.8.10-beta, CodeChickenLib 3.2.3.358 and AE2 rv6-stable-7. The smelters produced 1,600 ingots. The LV furnace produced four items before exhausting its 2,048 EU. The powered ME chest accepted 12 cobblestone. Forge reported duplicate copper and tin recipes between mods. These recipes were outside this workload.

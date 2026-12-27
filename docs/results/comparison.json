@@ -1,0 +1,668 @@
+[
+  {
+    "variant": "A-2048",
+    "lanes": 100,
+    "ticks": 160,
+    "windows": 2,
+    "mspt": {
+      "mean": 10.0505113125,
+      "p50": 0.955161,
+      "p95": 83.125366,
+      "p99": 126.744815
+    },
+    "tps": 20.00740315957777,
+    "serverBytesPerTick": 1719411,
+    "serverBytesPerSecond": 34400949.07401277,
+    "gcMs": 0,
+    "gcCount": 0,
+    "heapEnd": 627331192,
+    "startupMs": 37753,
+    "lastIngots": 100,
+    "lastTransfers": 2800,
+    "percentChangeVsA": {
+      "meanMspt": 0.0,
+      "bytesPerTick": 0.0
+    },
+    "percentChangeVsB": {
+      "meanMspt": -15.581908873179628,
+      "bytesPerTick": 0.08410526843340982
+    },
+    "percentChangeVsC": {
+      "meanMspt": -8.780476709613083,
+      "bytesPerTick": 0.015609524898940741
+    },
+    "percentChangeVsD": {
+      "meanMspt": 41.85655043655772,
+      "bytesPerTick": 96.47677594574698
+    }
+  },
+  {
+    "variant": "A-2048",
+    "lanes": 500,
+    "ticks": 160,
+    "windows": 2,
+    "mspt": {
+      "mean": 24.62613806875,
+      "p50": 1.177079,
+      "p95": 138.890049,
+      "p99": 384.580997
+    },
+    "tps": 19.670202997423665,
+    "serverBytesPerTick": 5985026.45,
+    "serverBytesPerSecond": 117726685.21644992,
+    "gcMs": 167,
+    "gcCount": 2,
+    "heapEnd": 180889128,
+    "startupMs": 37753,
+    "lastIngots": 600,
+    "lastTransfers": 16700,
+    "percentChangeVsA": {
+      "meanMspt": 0.0,
+      "bytesPerTick": 0.0
+    },
+    "percentChangeVsB": {
+      "meanMspt": -25.164704133482186,
+      "bytesPerTick": -0.04360317586039608
+    },
+    "percentChangeVsC": {
+      "meanMspt": -21.98864498088061,
+      "bytesPerTick": -0.09765265240728738
+    },
+    "percentChangeVsD": {
+      "meanMspt": 10.478176521644489,
+      "bytesPerTick": 95.68023486494045
+    }
+  },
+  {
+    "variant": "A-2048",
+    "lanes": 1000,
+    "ticks": 160,
+    "windows": 2,
+    "mspt": {
+      "mean": 81.4031422875,
+      "p50": 3.985363,
+      "p95": 686.326788,
+      "p99": 1755.870869
+    },
+    "tps": 12.05041498375592,
+    "serverBytesPerTick": 11282543.15,
+    "serverBytesPerSecond": 135959327.02963272,
+    "gcMs": 39,
+    "gcCount": 3,
+    "heapEnd": 338736560,
+    "startupMs": 37753,
+    "lastIngots": 1600,
+    "lastTransfers": 44300,
+    "percentChangeVsA": {
+      "meanMspt": 0.0,
+      "bytesPerTick": 0.0
+    },
+    "percentChangeVsB": {
+      "meanMspt": 32.36318724765237,
+      "bytesPerTick": -0.0020114741148491433
+    },
+    "percentChangeVsC": {
+      "meanMspt": 49.916819750187024,
+      "bytesPerTick": -0.04277435279715913
+    },
+    "percentChangeVsD": {
+      "meanMspt": 113.254386133727,
+      "bytesPerTick": 95.15079416729242
+    }
+  },
+  {
+    "variant": "B-2048",
+    "lanes": 100,
+    "ticks": 160,
+    "windows": 2,
+    "mspt": {
+      "mean": 11.9056367875,
+      "p50": 0.887986,
+      "p95": 111.837997,
+      "p99": 170.076047
+    },
+    "tps": 22.31959377305286,
+    "serverBytesPerTick": 1717966.1,
+    "serverBytesPerSecond": 38344305.467875905,
+    "gcMs": 0,
+    "gcCount": 0,
+    "heapEnd": 657211400,
+    "startupMs": 33435,
+    "lastIngots": 100,
+    "lastTransfers": 2800,
+    "percentChangeVsA": {
+      "meanMspt": 18.4580208640007,
+      "bytesPerTick": -0.08403459091513854
+    },
+    "percentChangeVsB": {
+      "meanMspt": 0.0,
+      "bytesPerTick": 0.0
+    },
+    "percentChangeVsC": {
+      "meanMspt": 8.056841931368508,
+      "bytesPerTick": -0.06843818341658592
+    },
+    "percentChangeVsD": {
+      "meanMspt": 68.04046211308923,
+      "bytesPerTick": 96.3116674908377
+    }
+  },
+  {
+    "variant": "B-2048",
+    "lanes": 500,
+    "ticks": 160,
+    "windows": 2,
+    "mspt": {
+      "mean": 32.9071166,
+      "p50": 1.08549,
+      "p95": 298.322138,
+      "p99": 434.262342
+    },
+    "tps": 19.88749343129151,
+    "serverBytesPerTick": 5987637.25,
+    "serverBytesPerSecond": 119079096.47833136,
+    "gcMs": 173,
+    "gcCount": 2,
+    "heapEnd": 223256488,
+    "startupMs": 33435,
+    "lastIngots": 600,
+    "lastTransfers": 16700,
+    "percentChangeVsA": {
+      "meanMspt": 33.62678511803836,
+      "bytesPerTick": 0.043622196523451784
+    },
+    "percentChangeVsB": {
+      "meanMspt": 0.0,
+      "bytesPerTick": 0.0
+    },
+    "percentChangeVsC": {
+      "meanMspt": 4.244065739068703,
+      "bytesPerTick": -0.05407305411577745
+    },
+    "percentChangeVsD": {
+      "meanMspt": 47.62843554290499,
+      "bytesPerTick": 95.76559488155078
+    }
+  },
+  {
+    "variant": "B-2048",
+    "lanes": 1000,
+    "ticks": 160,
+    "windows": 2,
+    "mspt": {
+      "mean": 61.4998354,
+      "p50": 2.367738,
+      "p95": 698.806307,
+      "p99": 855.504878
+    },
+    "tps": 15.865545931209798,
+    "serverBytesPerTick": 11282770.1,
+    "serverBytesPerSecond": 179007307.25283056,
+    "gcMs": 33,
+    "gcCount": 3,
+    "heapEnd": 374169408,
+    "startupMs": 33435,
+    "lastIngots": 1600,
+    "lastTransfers": 44300,
+    "percentChangeVsA": {
+      "meanMspt": -24.450293106874675,
+      "bytesPerTick": 0.0020115145759502795
+    },
+    "percentChangeVsB": {
+      "meanMspt": 0.0,
+      "bytesPerTick": 0.0
+    },
+    "percentChangeVsC": {
+      "meanMspt": 13.261717904761316,
+      "bytesPerTick": -0.04076369863355023
+    },
+    "percentChangeVsD": {
+      "meanMspt": 61.11306366076443,
+      "bytesPerTick": 95.15471965396216
+    }
+  },
+  {
+    "variant": "C-2048",
+    "lanes": 100,
+    "ticks": 160,
+    "windows": 2,
+    "mspt": {
+      "mean": 11.01793886875,
+      "p50": 1.040349,
+      "p95": 91.003721,
+      "p99": 150.087656
+    },
+    "tps": 32.573611481576094,
+    "serverBytesPerTick": 1719142.65,
+    "serverBytesPerSecond": 55998684.76250715,
+    "gcMs": 0,
+    "gcCount": 0,
+    "heapEnd": 692352712,
+    "startupMs": 40334,
+    "lastIngots": 100,
+    "lastTransfers": 2800,
+    "percentChangeVsA": {
+      "meanMspt": 9.62565511514617,
+      "bytesPerTick": -0.015607088706548478
+    },
+    "percentChangeVsB": {
+      "meanMspt": -7.456114566522087,
+      "bytesPerTick": 0.0684850533430037
+    },
+    "percentChangeVsC": {
+      "meanMspt": 0.0,
+      "bytesPerTick": 0.0
+    },
+    "percentChangeVsD": {
+      "meanMspt": 55.511172739824154,
+      "bytesPerTick": 96.44611164103736
+    }
+  },
+  {
+    "variant": "C-2048",
+    "lanes": 500,
+    "ticks": 160,
+    "windows": 2,
+    "mspt": {
+      "mean": 31.56737639375,
+      "p50": 1.491772,
+      "p95": 196.454084,
+      "p99": 593.255057
+    },
+    "tps": 20.04679630747472,
+    "serverBytesPerTick": 5990876.7,
+    "serverBytesPerSecond": 120097884.90809634,
+    "gcMs": 294,
+    "gcCount": 2,
+    "heapEnd": 274499048,
+    "startupMs": 40334,
+    "lastIngots": 600,
+    "lastTransfers": 16700,
+    "percentChangeVsA": {
+      "meanMspt": 28.18646718223461,
+      "bytesPerTick": 0.097748106025497
+    },
+    "percentChangeVsB": {
+      "meanMspt": -4.071278023337976,
+      "bytesPerTick": 0.054102308886538886
+    },
+    "percentChangeVsC": {
+      "meanMspt": 0.0,
+      "bytesPerTick": 0.0
+    },
+    "percentChangeVsD": {
+      "meanMspt": 41.618071490449026,
+      "bytesPerTick": 95.87150858838717
+    }
+  },
+  {
+    "variant": "C-2048",
+    "lanes": 1000,
+    "ticks": 160,
+    "windows": 2,
+    "mspt": {
+      "mean": 54.29887215,
+      "p50": 3.271967,
+      "p95": 338.829229,
+      "p99": 757.29063
+    },
+    "tps": 17.866446871948604,
+    "serverBytesPerTick": 11287371.25,
+    "serverBytesPerSecond": 201665218.7620851,
+    "gcMs": 29,
+    "gcCount": 3,
+    "heapEnd": 452600456,
+    "startupMs": 40334,
+    "lastIngots": 1600,
+    "lastTransfers": 44300,
+    "percentChangeVsA": {
+      "meanMspt": -33.296343821437524,
+      "bytesPerTick": 0.04279265707927138
+    },
+    "percentChangeVsB": {
+      "meanMspt": -11.70891467133911,
+      "bytesPerTick": 0.040780322201205976
+    },
+    "percentChangeVsC": {
+      "meanMspt": 0.0,
+      "bytesPerTick": 0.0
+    },
+    "percentChangeVsD": {
+      "meanMspt": 42.24847251234527,
+      "bytesPerTick": 95.23430437742788
+    }
+  },
+  {
+    "variant": "D-2048",
+    "lanes": 100,
+    "ticks": 160,
+    "windows": 2,
+    "mspt": {
+      "mean": 7.084982175,
+      "p50": 0.912425,
+      "p95": 47.567949,
+      "p99": 73.122666
+    },
+    "tps": 20.004496443584415,
+    "serverBytesPerTick": 875121.75,
+    "serverBytesPerSecond": 17506369.93557837,
+    "gcMs": 0,
+    "gcCount": 0,
+    "heapEnd": 547542008,
+    "startupMs": 28397,
+    "lastIngots": 100,
+    "lastTransfers": 2800,
+    "percentChangeVsA": {
+      "meanMspt": -29.506251426349994,
+      "bytesPerTick": -49.10339936175818
+    },
+    "percentChangeVsB": {
+      "meanMspt": -40.490523090384514,
+      "bytesPerTick": -49.06059263916791
+    },
+    "percentChangeVsC": {
+      "meanMspt": -35.695938601592545,
+      "bytesPerTick": -49.09545464420885
+    },
+    "percentChangeVsD": {
+      "meanMspt": 0.0,
+      "bytesPerTick": 0.0
+    }
+  },
+  {
+    "variant": "D-2048",
+    "lanes": 500,
+    "ticks": 160,
+    "windows": 2,
+    "mspt": {
+      "mean": 22.29050011875,
+      "p50": 1.292068,
+      "p95": 185.908192,
+      "p99": 300.822331
+    },
+    "tps": 20.076627791875495,
+    "serverBytesPerTick": 3058574.85,
+    "serverBytesPerSecond": 61405868.83704142,
+    "gcMs": 0,
+    "gcCount": 0,
+    "heapEnd": 652292920,
+    "startupMs": 28397,
+    "lastIngots": 600,
+    "lastTransfers": 16700,
+    "percentChangeVsA": {
+      "meanMspt": -9.484385832157216,
+      "bytesPerTick": -48.89621832832501
+    },
+    "percentChangeVsB": {
+      "meanMspt": -32.26237233209913,
+      "bytesPerTick": -48.91850120011863
+    },
+    "percentChangeVsC": {
+      "meanMspt": -29.38754288378783,
+      "bytesPerTick": -48.94612252660784
+    },
+    "percentChangeVsD": {
+      "meanMspt": 0.0,
+      "bytesPerTick": 0.0
+    }
+  },
+  {
+    "variant": "D-2048",
+    "lanes": 1000,
+    "ticks": 160,
+    "windows": 2,
+    "mspt": {
+      "mean": 38.1718490125,
+      "p50": 2.183016,
+      "p95": 246.280212,
+      "p99": 537.104169
+    },
+    "tps": 19.617432064038134,
+    "serverBytesPerTick": 5781448.75,
+    "serverBytesPerSecond": 113417178.08484319,
+    "gcMs": 70,
+    "gcCount": 2,
+    "heapEnd": 150884720,
+    "startupMs": 28397,
+    "lastIngots": 1600,
+    "lastTransfers": 44300,
+    "percentChangeVsA": {
+      "meanMspt": -53.10764678139268,
+      "bytesPerTick": -48.75757466081573
+    },
+    "percentChangeVsB": {
+      "meanMspt": -37.93178670442426,
+      "bytesPerTick": -48.75860538893724
+    },
+    "percentChangeVsC": {
+      "meanMspt": -29.700475348639454,
+      "bytesPerTick": -48.77949327661213
+    },
+    "percentChangeVsD": {
+      "meanMspt": 0.0,
+      "bytesPerTick": 0.0
+    }
+  },
+  {
+    "variant": "E-2048",
+    "lanes": 100,
+    "ticks": 160,
+    "windows": 2,
+    "mspt": {
+      "mean": 9.2116481625,
+      "p50": 0.989943,
+      "p95": 60.542052,
+      "p99": 103.298687
+    },
+    "tps": 20.007387408695493,
+    "serverBytesPerTick": 1006366,
+    "serverBytesPerSecond": 20134754.436939247,
+    "gcMs": 0,
+    "gcCount": 0,
+    "heapEnd": 483780696,
+    "startupMs": 30978,
+    "lastIngots": 100,
+    "lastTransfers": 2800,
+    "percentChangeVsA": {
+      "meanMspt": -8.346472372571645,
+      "bytesPerTick": -41.47030581984179
+    },
+    "percentChangeVsB": {
+      "meanMspt": -22.627841526532045,
+      "bytesPerTick": -41.42107926343832
+    },
+    "percentChangeVsC": {
+      "meanMspt": -16.394089019436787,
+      "bytesPerTick": -41.46116961265547
+    },
+    "percentChangeVsD": {
+      "meanMspt": 30.016532645687267,
+      "bytesPerTick": 14.997256096080335
+    }
+  },
+  {
+    "variant": "E-2048",
+    "lanes": 500,
+    "ticks": 160,
+    "windows": 2,
+    "mspt": {
+      "mean": 28.8126532,
+      "p50": 1.224728,
+      "p95": 262.755066,
+      "p99": 385.555855
+    },
+    "tps": 19.86107608689955,
+    "serverBytesPerTick": 3540370,
+    "serverBytesPerSecond": 70315557.94577657,
+    "gcMs": 62,
+    "gcCount": 1,
+    "heapEnd": 694572728,
+    "startupMs": 30978,
+    "lastIngots": 600,
+    "lastTransfers": 16700,
+    "percentChangeVsA": {
+      "meanMspt": 17.00029098985112,
+      "bytesPerTick": -40.846209627026795
+    },
+    "percentChangeVsB": {
+      "meanMspt": -12.442486073058134,
+      "bytesPerTick": -40.87200255827121
+    },
+    "percentChangeVsC": {
+      "meanMspt": -8.726487622504496,
+      "bytesPerTick": -40.903974872325456
+    },
+    "percentChangeVsD": {
+      "meanMspt": 29.259788010605426,
+      "bytesPerTick": 15.752275933348493
+    }
+  },
+  {
+    "variant": "E-2048",
+    "lanes": 1000,
+    "ticks": 160,
+    "windows": 2,
+    "mspt": {
+      "mean": 51.69792065,
+      "p50": 2.599068,
+      "p95": 514.452037,
+      "p99": 728.169856
+    },
+    "tps": 18.6421047569819,
+    "serverBytesPerTick": 6690880.85,
+    "serverBytesPerSecond": 124732101.72218409,
+    "gcMs": 113,
+    "gcCount": 2,
+    "heapEnd": 404745168,
+    "startupMs": 30978,
+    "lastIngots": 1600,
+    "lastTransfers": 44300,
+    "percentChangeVsA": {
+      "meanMspt": -36.49149259200212,
+      "bytesPerTick": -40.69705064677728
+    },
+    "percentChangeVsB": {
+      "meanMspt": -15.938115421362575,
+      "bytesPerTick": -40.698243510252865
+    },
+    "percentChangeVsC": {
+      "meanMspt": -4.790065423117628,
+      "bytesPerTick": -40.72241709955274
+    },
+    "percentChangeVsD": {
+      "meanMspt": 35.434677615618426,
+      "bytesPerTick": 15.730176627441338
+    }
+  },
+  {
+    "variant": "F-2048",
+    "lanes": 100,
+    "ticks": 160,
+    "windows": 2,
+    "mspt": {
+      "mean": 8.12160764375,
+      "p50": 1.00045,
+      "p95": 81.040402,
+      "p99": 90.806154
+    },
+    "tps": 20.962548018897138,
+    "serverBytesPerTick": 1008191.2,
+    "serverBytesPerSecond": 21134256.442229528,
+    "gcMs": 0,
+    "gcCount": 0,
+    "heapEnd": 498836056,
+    "startupMs": 26519,
+    "lastIngots": 100,
+    "lastTransfers": 2800,
+    "percentChangeVsA": {
+      "meanMspt": -19.19209489721172,
+      "bytesPerTick": -41.36415318966786
+    },
+    "percentChangeVsB": {
+      "meanMspt": -31.78350903265367,
+      "bytesPerTick": -41.31483735330983
+    },
+    "percentChangeVsC": {
+      "meanMspt": -26.287414184288295,
+      "bytesPerTick": -41.355000412560294
+    },
+    "percentChangeVsD": {
+      "meanMspt": 14.631306658862542,
+      "bytesPerTick": 15.205821361427695
+    }
+  },
+  {
+    "variant": "F-2048",
+    "lanes": 500,
+    "ticks": 160,
+    "windows": 2,
+    "mspt": {
+      "mean": 36.23458214375,
+      "p50": 1.218096,
+      "p95": 374.566956,
+      "p99": 450.181612
+    },
+    "tps": 20.500529228557795,
+    "serverBytesPerTick": 3546981.8,
+    "serverBytesPerSecond": 72715004.06406254,
+    "gcMs": 0,
+    "gcCount": 0,
+    "heapEnd": 716819728,
+    "startupMs": 26519,
+    "lastIngots": 600,
+    "lastTransfers": 16700,
+    "percentChangeVsA": {
+      "meanMspt": 47.13871108247724,
+      "bytesPerTick": -40.7357372664577
+    },
+    "percentChangeVsB": {
+      "meanMspt": 10.111689772752698,
+      "bytesPerTick": -40.76157836715977
+    },
+    "percentChangeVsC": {
+      "meanMspt": 14.784902273107692,
+      "bytesPerTick": -40.793610390946625
+    },
+    "percentChangeVsD": {
+      "meanMspt": 62.556164961371685,
+      "bytesPerTick": 15.968448507970944
+    }
+  },
+  {
+    "variant": "F-2048",
+    "lanes": 1000,
+    "ticks": 160,
+    "windows": 2,
+    "mspt": {
+      "mean": 56.1580871125,
+      "p50": 2.934657,
+      "p95": 373.354014,
+      "p99": 828.183129
+    },
+    "tps": 17.464003746753892,
+    "serverBytesPerTick": 6707575.45,
+    "serverBytesPerSecond": 117141122.79043444,
+    "gcMs": 26,
+    "gcCount": 2,
+    "heapEnd": 434940840,
+    "startupMs": 26519,
+    "lastIngots": 1600,
+    "lastTransfers": 44300,
+    "percentChangeVsA": {
+      "meanMspt": -31.012384123747218,
+      "bytesPerTick": -40.54908223417697
+    },
+    "percentChangeVsB": {
+      "meanMspt": -8.685792820024362,
+      "bytesPerTick": -40.55027807399886
+    },
+    "percentChangeVsC": {
+      "meanMspt": 3.4240397431533065,
+      "bytesPerTick": -40.57451197948326
+    },
+    "percentChangeVsD": {
+      "meanMspt": 47.119116745196465,
+      "bytesPerTick": 16.0189381597476
+    }
+  }
+]

@@ -1,7 +1,7 @@
 plugins { id 'java' }
 
 group = 'dev.mrsegsrial'
-version = '0.0.1'
+version = '0.0.2'
 java {
     sourceCompatibility = JavaVersion.VERSION_1_8
     targetCompatibility = JavaVersion.VERSION_1_8
@@ -69,4 +69,17 @@ jar {
     manifest.attributes('FMLCorePlugin': 'dev.mrsegsrial.overdrive.core.Bootstrap',
                         'FMLCorePluginContainsFMLMod': 'true',
                         'Implementation-Version': project.version)
+}
+
+// The independent observer is never included in the mod jar.
+sourceSets {
+    laboratory {
+        java.srcDir 'lab/java'
+        compileClasspath += configurations.game
+    }
+}
+tasks.register('labJar', Jar) {
+    from sourceSets.laboratory.output
+    archiveFileName = 'observer.jar'
+    destinationDirectory = layout.buildDirectory.dir('lab')
 }

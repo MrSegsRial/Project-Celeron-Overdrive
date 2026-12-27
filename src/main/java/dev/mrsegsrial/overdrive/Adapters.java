@@ -41,12 +41,15 @@ public final class Adapters {
         return result;
     }
 
-    static void install(Compatibility environment) {
+    static Map<String,String> install() {
+        Map<String,String> versions = new HashMap<>();
+        for (net.minecraftforge.fml.common.ModContainer mod : net.minecraftforge.fml.common.Loader.instance().getActiveModList())
+            versions.put(mod.getModId(), mod.getVersion());
         Adapters registry = new Adapters();
+        registry.support("mekanism", "1.12.2-9.8.3.390", () -> (id, version, patches) -> EnumReads.mekanism(patches));
         for (String id : Arrays.asList("gregtech", "mekanism", "appliedenergistics2",
                 "immersiveengineering", "nuclearcraft", "thermalexpansion", "enderio",
                 "industrialforegoing", "advancedrocketry", "hbm", "opencomputers")) registry.define(id);
-        environment.integrations.putAll(registry.activate(Bootstrap.settings.adapters,
-                environment.mods, Bootstrap.registry));
+        return registry.activate(Bootstrap.settings.adapters, versions, Bootstrap.registry);
     }
 }

@@ -7,7 +7,7 @@ import java.util.*;
 public final class Settings {
     public enum Profile { SAFE, BALANCED, OVERDRIVE, WAAAAAGH }
     public final Profile profile;
-    public final boolean adapters, sampleStacks;
+    public final boolean adapters, sampleStacks, extended;
     public final int benchmarkSeconds, sampleSeconds;
     private final Properties properties = new Properties();
 
@@ -22,6 +22,7 @@ public final class Settings {
         }
         profile = selected;
         adapters = flag("adapters", true);
+        extended = flag("extendedProfiling", false);
         sampleStacks = flag("sampleStacks", false);
         benchmarkSeconds = seconds("benchmarkSeconds", 60, 3600);
         sampleSeconds = seconds("sampleSeconds", 15, 120);

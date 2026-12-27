@@ -12,7 +12,7 @@ public final class Watchdog {
     private final Compatibility compatibility;
     private final Series ticks = new Series(200), periods = new Series(200), frames = new Series(240);
     private long tickStart, lastTick, lastFrame, lastWorldRead;
-    private Thread server;
+    private Thread server, client;
     private Counts counts;
     private Benchmark run;
     private Sampler sampler;
@@ -75,6 +75,7 @@ public final class Watchdog {
     // Called on the render thread only. Never inspect client worlds from a server event.
     public synchronized void frame(int entities, int tiles) {
         long now = System.nanoTime();
+        client = Thread.currentThread();
         if (lastFrame != 0) frames.add(now - lastFrame);
         lastFrame = now;
         if (server == null && (lastWorldRead == 0 || now - lastWorldRead >= 1_000_000_000L)) {
@@ -94,11 +95,11 @@ public final class Watchdog {
     public synchronized String start(int seconds) {
         if (run != null || exporting) return status();
         if (seconds < 1 || seconds > 3600) return "Duration must be 1 to 3600 seconds";
-        run = new Benchmark(seconds, counts);
+        run = new Benchmark(seconds, counts, server, client);
         lastSamples = null;
         Settings s = Bootstrap.settings;
-        if (s.sampleStacks && server != null) {
-            sampler = new Sampler(server, run.started + Math.min(s.sampleSeconds, seconds) * 1_000_000_000L);
+        if ((s.sampleStacks || s.extended) && server != null) {
+            sampler = new Sampler(server, run.started + Math.min(s.sampleSeconds, seconds) * 1_000_000_000L, s.extended);
             sampler.start();
         }
         Bootstrap.LOG.info("Benchmark started for {} seconds", seconds);
@@ -111,14 +112,16 @@ public final class Watchdog {
 
     public synchronized String finish(String reason) {
         if (run == null) return "No active benchmark";
+        Map<String,Object> details = null;
         if (sampler != null) {
             sampler.interrupt();
+            details = sampler.details();
             lastSamples = sampler.snapshot();
             sampler = null;
         }
         Benchmark complete = run;
         run = null;
-        complete.end(counts, lastSamples, reason);
+        complete.end(counts, lastSamples, details, reason);
         message = "Saving report...";
         exporting = true;
         // Bound pending exports to one. Only immutable snapshots cross to this thread.
@@ -146,7 +149,7 @@ public final class Watchdog {
         ticks.clear();
         periods.clear();
         frames.clear();
-        server = null;
+        server = client = null;
         counts = null;
         lastSamples = null;
         tickStart = lastTick = lastFrame = lastWorldRead = 0;
@@ -154,6 +157,10 @@ public final class Watchdog {
 
     private static String number(Double value) {
         return value == null ? "--" : String.format(Locale.ROOT, "%.1f", value);
+    }
+
+    private static String percentiles(Series.Stats s) {
+        return s == null ? "--" : number(s.p50Ms) + " / " + number(s.p95Ms) + " / " + number(s.p99Ms);
     }
 
     private static String value(Object v) { return v == null ? "--" : v.toString(); }
@@ -165,7 +172,10 @@ public final class Watchdog {
         lines.add("OVERDRIVE  /  " + Bootstrap.settings.profile + "    " + (run != null ? status() : "WATCHDOG"));
         if (run == null && !"Idle".equals(message)) lines.add(message);
         lines.add("FPS " + fps + "   avg " + number(frames.recentRate()) + "   TPS " + number(periods.recentRate()));
-        lines.add("MSPT " + (ms == null ? "--" : number(ms.meanMs) + "   p95 " + number(ms.p95Ms)));
+        lines.add("MSPT " + (ms == null ? "--" : number(ms.meanMs)));
+        lines.add("ms p50 / p95 / p99");
+        lines.add("Frame  " + percentiles(frames.snapshot(true)));
+        lines.add("Tick     " + percentiles(ms));
         lines.add("Heap " + (memory.usedBytes >> 20) + " / " + (memory.maxBytes >> 20) + " MiB");
         lines.add("GC " + value(memory.gcCount) + " collections   " + value(memory.gcMillis) + " ms");
         if (counts != null) {

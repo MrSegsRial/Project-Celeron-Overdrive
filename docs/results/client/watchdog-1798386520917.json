@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 2,
+  "processRssStartBytes": 1359269888,
+  "requestedSeconds": 10,
+  "startEpochMillis": 1798386520917,
+  "heapStart": {
+    "usedBytes": 452296904,
+    "committedBytes": 773849088,
+    "maxBytes": 1431830528,
+    "gcCount": 24,
+    "gcMillis": 26214
+  },
+  "worldStart": {
+    "scope": "local server, all loaded dimensions",
+    "entities": 39,
+    "tileEntities": 0,
+    "chunks": 256
+  },
+  "elapsedSeconds": 10.01221556,
+  "serverAllocatedBytesPerSecond": 1.530879225297063E7,
+  "clientAllocatedBytesPerSecond": 2477082.105491544,
+  "gcPauseNotificationsSupported": true,
+  "gcPauses": {
+    "observations": 1,
+    "percentileWindow": 1,
+    "meanMs": 108.0,
+    "p50Ms": 108.0,
+    "p95Ms": 108.0,
+    "p99Ms": 108.0
+  },
+  "processRssEndBytes": 1362407424,
+  "extendedSamples": {
+    "captureAttempts": 58,
+    "stackCaptureWallMs": 1152.277898,
+    "entityUpdateFrameHits": {
+      "net.minecraft.entity.Entity": 3,
+      "net.minecraft.entity.EntityLivingBase": 18,
+      "net.minecraft.entity.player.EntityPlayerMP": 1
+    },
+    "tickableUpdateFrameHits": {
+      "net.minecraft.network.NetHandlerPlayServer": 2
+    },
+    "updatePackageOwnerHits": {
+      "unattributed": 24
+    }
+  },
+  "stopReason": "duration reached",
+  "worldEnd": {
+    "scope": "local server, all loaded dimensions",
+    "entities": 40,
+    "tileEntities": 0,
+    "chunks": 256
+  },
+  "heapEnd": {
+    "usedBytes": 217330048,
+    "committedBytes": 727187456,
+    "maxBytes": 1431830528,
+    "gcCount": 25,
+    "gcMillis": 26322
+  },
+  "gcCountDelta": 1,
+  "gcMillisDelta": 108,
+  "averageFps": 2.9448560792525025,
+  "frameIntervals": {
+    "observations": 26,
+    "percentileWindow": 26,
+    "meanMs": 339.57516873076924,
+    "p50Ms": 251.814593,
+    "p95Ms": 647.074123,
+    "p99Ms": 920.338063
+  },
+  "averageTps": 17.16747311266093,
+  "serverTickDurations": {
+    "observations": 170,
+    "percentileWindow": 170,
+    "meanMs": 57.838135452941174,
+    "p50Ms": 50.162219,
+    "p95Ms": 152.691798,
+    "p99Ms": 195.063365
+  },
+  "estimatedServerStackHits": {
+    "net.minecraft.entity.EntityLivingBase.func_70071_h_": 18,
+    "net.minecraft.entity.Entity.func_70071_h_": 3,
+    "net.minecraft.world.chunk.BlockStateContainer.func_186016_a": 2,
+    "net.minecraft.network.NetHandlerPlayServer.func_73660_a": 2,
+    "net.minecraft.entity.EntitySpawnPlacementRegistry.func_180109_a": 2,
+    "net.minecraft.util.IntIdentityHashBiMap.func_186811_d": 2,
+    "net.minecraftforge.fml.common.eventhandler.ASMEventHandler_14_Watchdog_endTick_ServerTickEvent.invoke": 1,
+    "net.minecraft.entity.Entity.isCreatureType": 1,
+    "net.minecraft.inventory.EntityEquipmentSlot.values": 1,
+    "com.google.common.collect.ImmutableSet.chooseTableSize": 1,
+    "net.minecraft.entity.Entity.func_184188_bt": 1,
+    "net.minecraft.world.World.func_72964_e": 1,
+    "net.minecraft.world.WorldEntitySpawner.func_77192_a": 1,
+    "net.minecraft.entity.player.EntityPlayerMP.func_70071_h_": 1,
+    "net.minecraftforge.common.ForgeChunkManager.getPersistentChunksFor": 1,
+    "net.minecraft.world.World.func_175624_G": 1,
+    "io.netty.channel.nio.SelectedSelectionKeySetSelector.wakeup": 1
+  },
+  "measurementNotes": "Null \u003d unavailable. Frame and tick rates use complete event intervals. MSPT spans Forge server START to END. Percentiles use the most recent percentileWindow values. Allocation rates cover the named threads only. GC pauses are observed serial/parallel collection durations in ms. Late notifications can be missed. Stack hits are estimates. World counts refresh once per second.",
+  "minecraft": "1.12.2",
+  "forge": "14.23.5.2860",
+  "java": "1.8.0_514",
+  "profile": "OVERDRIVE",
+  "stackSamplingRequested": true,
+  "sampleLimitSeconds": 6,
+  "environment": {
+    "mods": {
+      "FML": "8.0.99.99",
+      "celeronoverdrive": "0.0.2",
+      "forge": "14.23.5.2860",
+      "mcp": "9.42",
+      "minecraft": "1.12.2"
+    },
+    "detected": [],
+    "integrations": {
+      "advancedrocketry": "absent",
+      "appliedenergistics2": "absent",
+      "enderio": "absent",
+      "gregtech": "absent",
+      "hbm": "absent",
+      "immersiveengineering": "absent",
+      "industrialforegoing": "absent",
+      "mekanism": "absent",
+      "nuclearcraft": "absent",
+      "opencomputers": "absent",
+      "thermalexpansion": "absent"
+    }
+  },
+  "patches": [
+    {
+      "id": "void.facing_random",
+      "target": "net.minecraft.util.EnumFacing",
+      "method": "func_176741_a(Ljava/util/Random;)Lnet/minecraft/util/EnumFacing;",
+      "requirement": "Forge 14.23.5.2860, vanilla SRG instruction shape and private values clone",
+      "engine": "VOID",
+      "minimum": "SAFE",
+      "state": "APPLIED",
+      "reason": "verified"
+    },
+    {
+      "id": "void.facing_vector",
+      "target": "net.minecraft.util.EnumFacing",
+      "method": "func_176737_a(FFF)Lnet/minecraft/util/EnumFacing;",
+      "requirement": "Forge 14.23.5.2860, vanilla SRG instruction shape and private values clone",
+      "engine": "VOID",
+      "minimum": "BALANCED",
+      "state": "APPLIED",
+      "reason": "verified"
+    },
+    {
+      "id": "void.raw_light",
+      "target": "net.minecraft.world.World",
+      "method": "func_175638_a(Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/world/EnumSkyBlock;)I",
+      "requirement": "Forge 14.23.5.2860, verified read-only loop",
+      "engine": "VOID",
+      "minimum": "SAFE",
+      "state": "APPLIED",
+      "reason": "verified"
+    },
+    {
+      "id": "void.light_removal",
+      "target": "net.minecraft.world.World",
+      "method": "func_180500_c(Lnet/minecraft/world/EnumSkyBlock;Lnet/minecraft/util/math/BlockPos;)Z",
+      "requirement": "Forge 14.23.5.2860, verified read-only loop",
+      "engine": "VOID",
+      "minimum": "SAFE",
+      "state": "APPLIED",
+      "reason": "verified"
+    },
+    {
+      "id": "chronos.equipment",
+      "target": "net.minecraft.entity.EntityLivingBase",
+      "method": "func_70071_h_()V",
+      "requirement": "Forge 14.23.5.2860, verified read-only loop",
+      "engine": "CHRONOS",
+      "minimum": "BALANCED",
+      "state": "APPLIED",
+      "reason": "verified"
+    },
+    {
+      "id": "spectre.quad_bounds",
+      "target": "net.minecraft.client.renderer.BlockModelRenderer",
+      "method": "func_187494_a(Lnet/minecraft/block/state/IBlockState;[ILnet/minecraft/util/EnumFacing;[FLjava/util/BitSet;)V",
+      "requirement": "Forge 14.23.5.2860, verified read-only loop",
+      "engine": "SPECTRE",
+      "minimum": "OVERDRIVE",
+      "state": "SKIPPED",
+      "reason": "incompatible target or overlapping change"
+    }
+  ],
+  "patchCounts": {
+    "APPLIED": 5,
+    "SKIPPED": 1,
+    "DISABLED": 0,
+    "FAILED": 0
+  }
+}

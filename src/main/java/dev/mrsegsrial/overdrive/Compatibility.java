@@ -14,7 +14,7 @@ public final class Compatibility {
         detect("OptiFine", "optifine.OptiFineClassTransformer", "optifine");
         detect("FoamFix", "pl.asie.foamfix.coremod.FoamFixCore", "foamfix", "foamfixcore");
         detect("VanillaFix", null, "vanillafix");
-        detect("BetterFPS", "me.guichaguri.betterfps.BetterFps", "betterfps");
+        detect("BetterFPS", "guichaguri.betterfps.BetterFps", "betterfps");
         detect("Phosphor", null, "phosphor", "phosphor-lighting");
         detect("VintageFix", null, "vintagefix");
         detect("CensoredASM / LoliASM", "zone.rong.loliasm.core.LoliLoadingPlugin", "loliasm", "censoredasm");

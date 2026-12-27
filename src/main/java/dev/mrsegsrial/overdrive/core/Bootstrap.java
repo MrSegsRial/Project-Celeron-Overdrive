@@ -35,6 +35,7 @@ public final class Bootstrap implements IFMLLoadingPlugin {
         } catch (IOException e) { LOG.warn("Cannot record startup", e); }
         PatchRegistry r = new PatchRegistry(settings);
         FacingPatch.register(r);
+        EnumReads.register(r);
         registry = r;
     }
 

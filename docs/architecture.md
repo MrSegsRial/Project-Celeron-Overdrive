@@ -4,7 +4,7 @@
 
 Forge discovers `core.Bootstrap` through the manifest. The loading plugin is sorted after the Forge deobfuscation transformer and excludes its own core package. It reads configuration before patching, writes a best-effort startup marker, then publishes a registry. Calls made before the registry is ready return the original bytes. A missed target stays SKIPPED. Forge load completion clears the marker, even if a later world load fails.
 
-`Overdrive` owns the ordinary mod lifecycle. Pre-initialization records Forge's active mod IDs and versions, checks optional resource markers without loading their classes, installs adapters, registers WATCHDOG, and delegates keys and rendering to a client-only proxy. Server startup registers the command. World closure clears rolling data and stops recording.
+`Overdrive` owns the ordinary mod lifecycle. Construction registers eligible adapters before Mekanism construction. The optional Forge ordering rule does not require Mekanism. Pre-initialization records Forge's active mod IDs and versions, checks optional resource markers without loading their classes, registers WATCHDOG, and delegates keys and rendering to a client-only proxy. Server startup registers the command. World closure clears rolling data and stops recording.
 
 ### Patch extension points
 
@@ -12,11 +12,11 @@ Implement `PatchRegistry.Patch` with a unique ID, engine, minimum profile, fully
 
 Each class lookup dispatches only matching patches. The registry records DISABLED for policy vetoes, SKIPPED for absent or incompatible targets, FAILED for exceptions or linkage errors and APPLIED after a verified transformation returns. Failures retain the last accepted byte array. APPLIED describes this transformer's output. A later transformer or JVM verification can still fail. There is no automatic rollback of other coremods.
 
-The engine enum separates NEURON (AI and paths), CHRONOS (tick and idle work), FORGEHEART (machines and networks), SPECTRE (rendering), VOID (allocation), HORIZON (chunks and generation) and WATCHDOG (diagnostics). New engines use the same patch contract. Only VOID ships transformations. WATCHDOG uses Forge events.
+The engine enum separates NEURON (AI and paths), CHRONOS (tick and idle work), FORGEHEART (machines and networks), SPECTRE (rendering), VOID (allocation), HORIZON (chunks and generation) and WATCHDOG (diagnostics). New engines use the same patch contract. VOID, CHRONOS, SPECTRE and FORGEHEART supply transformations. WATCHDOG uses Forge events.
 
 ### Optional adapters
 
-`Adapters.define(id)` creates an inactive definition. Add an exact tested version with `support(id, version, factory)`. Keep foreign references inside the lazily constructed adapter and out of its factory signature. The registry calls the supplier only after enabled, presence and version checks. Implement `Adapter.register` to add independently verified patches. Pre-init registration works only for classes that load later. It cannot patch already loaded content. An adapter registration alone contributes zero applied patches.
+`Adapters.define(id)` creates an inactive definition. Add an exact tested version with `support(id, version, factory)`. Keep foreign references inside the lazily constructed adapter and out of its factory signature. The registry calls the supplier only after enabled, presence and version checks. Implement `Adapter.register` to add independently verified patches. Registration works only for classes that load later. It cannot patch already loaded content. An adapter registration alone contributes zero applied patches.
 
 ## Measurement boundaries
 
@@ -27,3 +27,18 @@ The engine enum separates NEURON (AI and paths), CHRONOS (tick and idle work), F
 - Runtime supplies used, committed and maximum heap bytes. GC MXBeans supply cumulative counts and milliseconds. The report also includes deltas. A missing or decreasing counter yields null for its delta. Collections are never forced.
 - Optional sampling checks the active server tick every 50–80 ms on a daemon. It ignores samples spanning a tick boundary. It prefers an entity or tickable update frame by SRG method name and otherwise records the first eligible method. Attribution is by declaring class. Shared base implementations, native waits and short methods limit interpretation. At most 128 distinct keys plus overflow are retained. Hit counts estimate relative frequency, never exact cost. An empty map means no attributable hits. Null means no sampling session.
 - The exporter accepts a single pending report. It serializes captured data, environment metadata and patch states to a temporary file on a worker before moving it into place. Reports include installed mod IDs and versions, which users should review before sharing.
+
+## Read-only enum loops
+
+For the new targets, EnumReads hashes the SRG method after Forge changes. ASM reads without debug records and frames, then writes the one method into a fresh class writer so the digest is independent of the input constant pool layout. A second full parse preserves frames and debug metadata during rewriting. Unknown method bodies, field collisions, ambiguous calls and unrecognized versions are rejected. Each verified call becomes a private static final field read of the same array type. Initialization captures one values() copy per site. For MachineType the assignment follows enum construction. Only the original audited loop or length instruction reads the array. There is no public accessor or mutation path in the patch.
+
+The original EnumFacing transformations keep their separate instruction checks. No transformer edits a JAR on disk. Changes by later coremods, reflective enum extension after initialization or class initialization cycles introduced by other mods remain risks.
+
+## WATCHDOG schema 2
+
+The JSON retains Awakening timing fields. Additions are optional and should be read by name.
+
+- Server and client allocation bytes per second use HotSpot thread counters at recording endpoints, when enabled. The probe leaves JVM settings untouched. This covers two specific threads at most and excludes workers. It measures cumulative allocations, including garbage. Linux VmRSS snapshots include native and resident heap pages.
+- gcPauses uses the last 256 Java 8 Serial or Parallel GC duration notifications. Concurrent collectors are excluded. Millisecond resolution, late notifications and pauses overlapping a recording boundary limit precision. Empty distributions are null. GC count and time deltas remain available independently. Listeners are removed on finish.
+- Extended sampling groups the innermost recognized update frame by declaring class. The tickable method is also used by some non-tile classes. Package ownership is accepted only for exact Forge package matches. Ambiguous and unattributed hits are distinct. Sampling retains at most 128 keys plus overflow per histogram. The ownership index lasts one recording. captureAttempts includes discarded traces and stackCaptureWallMs includes scheduling delay inside stack acquisition. It excludes classification, rendering, export and indirect disruption to the game.
+- The laboratory uses a separate observer so workloads without WATCHDOG are measurable at the same event boundaries. Never deploy that observer in a normal instance.

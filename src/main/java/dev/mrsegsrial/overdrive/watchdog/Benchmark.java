@@ -16,7 +16,12 @@ final class Benchmark {
     private final Memory before = new Memory();
     private long lastFrame, lastTick;
 
-    Benchmark(int seconds, Watchdog.Counts counts) {
+    private final VmProbe probe;
+
+    Benchmark(int seconds, Watchdog.Counts counts, Thread server, Thread client) {
+        data.put("schemaVersion", 2);
+        data.put("processRssStartBytes", VmProbe.residentBytes());
+        probe = new VmProbe(server, client);
         data.put("requestedSeconds", seconds);
         data.put("startEpochMillis", System.currentTimeMillis());
         data.put("heapStart", before);
@@ -36,8 +41,11 @@ final class Benchmark {
         ticks.add(duration);
     }
 
-    void end(Watchdog.Counts counts, Map<String,Integer> samples, String reason) {
-        data.put("elapsedSeconds", (System.nanoTime() - started) / 1e9);
+    void end(Watchdog.Counts counts, Map<String,Integer> samples, Map<String,Object> details, String reason) {
+        double seconds = (System.nanoTime() - started) / 1e9;
+        data.put("elapsedSeconds", seconds);
+        probe.finish(data, seconds);
+        data.put("extendedSamples", details);
         data.put("stopReason", reason);
         Memory after = new Memory();
         data.put("worldEnd", counts);
@@ -51,7 +59,7 @@ final class Benchmark {
         data.put("estimatedServerStackHits", samples);
         data.put("measurementNotes", "Null = unavailable. Frame and tick rates use complete event intervals. "
                 + "MSPT spans Forge server START to END. Percentiles use the most recent percentileWindow values. "
-                + "Stack hits are samples, not durations. World counts refresh once per second.");
+                + "Allocation rates cover the named threads only. GC pauses are observed serial/parallel collection durations in ms. Late notifications can be missed. Stack hits are estimates. World counts refresh once per second.");
     }
 
     static Map<PatchRegistry.State,Integer> patchCounts(List<PatchRegistry.Entry> entries) {
@@ -66,7 +74,7 @@ final class Benchmark {
         data.put("forge", ForgeVersion.getVersion());
         data.put("java", System.getProperty("java.version"));
         data.put("profile", Bootstrap.settings.profile);
-        data.put("stackSamplingRequested", Bootstrap.settings.sampleStacks);
+        data.put("stackSamplingRequested", Bootstrap.settings.sampleStacks || Bootstrap.settings.extended);
         data.put("sampleLimitSeconds", Bootstrap.settings.sampleSeconds);
         data.put("environment", compatibility);
         List<PatchRegistry.Entry> entries = Bootstrap.registry.snapshot();
