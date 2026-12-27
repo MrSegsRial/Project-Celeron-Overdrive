@@ -36,6 +36,7 @@ public final class Bootstrap implements IFMLLoadingPlugin {
         PatchRegistry r = new PatchRegistry(settings);
         FacingPatch.register(r);
         EnumReads.register(r);
+        r.register(new ParticlePatch());
         registry = r;
     }
 

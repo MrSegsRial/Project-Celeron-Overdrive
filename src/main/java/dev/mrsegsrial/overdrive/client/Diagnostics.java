@@ -1,6 +1,7 @@
 package dev.mrsegsrial.overdrive.client;
 
 import dev.mrsegsrial.overdrive.Overdrive;
+import dev.mrsegsrial.overdrive.core.*;
 import dev.mrsegsrial.overdrive.watchdog.Watchdog;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.settings.KeyBinding;
@@ -41,10 +42,28 @@ public final class Diagnostics implements Overdrive.SideSetup {
         }
     }
 
+    private World budgetWorld;
+    @SubscribeEvent public void tick(TickEvent.ClientTickEvent event) {
+        if (event.phase != TickEvent.Phase.START) return;
+        World world = Minecraft.func_71410_x().field_71441_e;
+        if (world != budgetWorld) {
+            budgetWorld = world;
+            WaterMotes.budget = null;
+            if (world != null) for (PatchRegistry.Entry patch : Bootstrap.registry.snapshot()) {
+                if (patch.id.equals("spectre.water_motes") && patch.state==PatchRegistry.State.APPLIED) {
+                    WaterMotes.owner = Thread.currentThread();
+                    WaterMotes.budget = new MoteBudget(Bootstrap.settings.waterMotesPerTick);
+                }
+            }
+        }
+        if (WaterMotes.budget!=null) WaterMotes.budget.tick();
+    }
+
     @SubscribeEvent public void render(TickEvent.RenderTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
         World world = Minecraft.func_71410_x().field_71441_e;
         if (world != null) {
+            if (WaterMotes.budget!=null) WaterMotes.budget.frame(System.nanoTime());
             watchdog.frame(world.field_72996_f.size(), world.field_147482_g.size());
             inWorld = true;
         } else if (inWorld) {

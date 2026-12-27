@@ -7,7 +7,8 @@ import java.util.*;
 public final class Settings {
     public enum Profile { SAFE, BALANCED, OVERDRIVE, WAAAAAGH }
     public final Profile profile;
-    public final boolean adapters, sampleStacks, extended;
+    public final boolean adapters, sampleStacks, extended, renderDiagnostics;
+    public final int waterMotesPerTick;
     public final int benchmarkSeconds, sampleSeconds;
     private final Properties properties = new Properties();
 
@@ -23,6 +24,8 @@ public final class Settings {
         profile = selected;
         adapters = flag("adapters", true);
         extended = flag("extendedProfiling", false);
+        renderDiagnostics = flag("renderDiagnostics",false);
+        waterMotesPerTick = seconds("waterMotesPerTick",16,256);
         sampleStacks = flag("sampleStacks", false);
         benchmarkSeconds = seconds("benchmarkSeconds", 60, 3600);
         sampleSeconds = seconds("sampleSeconds", 15, 120);
@@ -42,7 +45,7 @@ public final class Settings {
     }
 
     boolean permits(PatchRegistry.Patch p) {
-        return profile.ordinal() >= p.minimum.ordinal() && flag("patch." + p.id, true)
+        return profile.ordinal() >= p.minimum.ordinal() && flag("patch." + p.id, !ParticlePatch.ID.equals(p.id))
                 && flag("patches", true);
     }
 
