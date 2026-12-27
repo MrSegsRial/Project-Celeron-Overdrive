@@ -24,7 +24,8 @@ public final class EnumReads extends PatchRegistry.Patch {
               String target, String name, String type, String fingerprint) {
         super(id, engine, profile, target, name,
                 "Forge 14.23.5.2860, verified read-only loop" +
-                (engine == FORGEHEART ? ", Mekanism 1.12.2-9.8.3.390" : ""));
+                (MACHINE.equals(type) ? ", Mekanism 1.12.2-9.8.3.390" :
+                 engine == FORGEHEART ? ", AE2 rv6-stable-7 client" : ""));
         enumName = type;
         this.fingerprint = fingerprint;
     }
@@ -54,6 +55,12 @@ public final class EnumReads extends PatchRegistry.Patch {
                 "net.minecraft.client.renderer.BlockModelRenderer",
                 "func_187494_a(Lnet/minecraft/block/state/IBlockState;[ILnet/minecraft/util/EnumFacing;[FLjava/util/BitSet;)V",
                 FACE, "c79e55486843f0be3968ca917a97911116c09e9358e410e14305e41d1a37cfb9"));
+    }
+
+    public static void ae2(PatchRegistry r) {
+        r.register(new EnumReads("forgeheart.ae2_cable_faces", FORGEHEART, BALANCED,
+                "appeng.tile.networking.CableBusTESR", "render(Lappeng/tile/AEBaseTile;DDDFIF)V",
+                FACE, "9044d699b9eaa8102d15e62ee90725bee52c1a6da76ece6ab7ee4a6ce22a1e1b"));
     }
 
     public static void mekanism(PatchRegistry r) {

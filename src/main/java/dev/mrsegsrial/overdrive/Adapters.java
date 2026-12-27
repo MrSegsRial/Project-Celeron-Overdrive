@@ -46,6 +46,7 @@ public final class Adapters {
         for (net.minecraftforge.fml.common.ModContainer mod : net.minecraftforge.fml.common.Loader.instance().getActiveModList())
             versions.put(mod.getModId(), mod.getVersion());
         Adapters registry = new Adapters();
+        registry.support("appliedenergistics2", "rv6-stable-7", () -> (id, version, patches) -> EnumReads.ae2(patches));
         registry.support("mekanism", "1.12.2-9.8.3.390", () -> (id, version, patches) -> EnumReads.mekanism(patches));
         for (String id : Arrays.asList("gregtech", "mekanism", "appliedenergistics2",
                 "immersiveengineering", "nuclearcraft", "thermalexpansion", "enderio",

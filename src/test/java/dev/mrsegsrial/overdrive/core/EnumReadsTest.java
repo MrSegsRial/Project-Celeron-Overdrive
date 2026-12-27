@@ -36,6 +36,7 @@ public class EnumReadsTest {
         PatchRegistry r = new PatchRegistry(new Settings(p));
         EnumReads.register(r);
         EnumReads.mekanism(r);
+        EnumReads.ae2(r);
         return r;
     }
 
