@@ -15,6 +15,7 @@ p.add_argument('--tech', action='store_true')
 p.add_argument('--jvm', action='append', default=[])
 p.add_argument('--port',type=int,default=25569)
 a = p.parse_args()
+if 'D' in a.cases and not a.reclamation: p.error('D needs --reclamation')
 if a.reload and not a.tech: p.error('--reload requires --tech')
 root = Path(__file__).resolve().parents[1]
 a.results.mkdir(parents=True, exist_ok=True)
@@ -27,7 +28,6 @@ for heap in a.heaps.split(','):
         overrides = {'H':['patch.spectre.water_motes=true'], 'I':['patch.chronos.equipment=false'],
                      'J':['patch.void.facing_vector=false'], 'K':['patch.void.raw_light=false'],
                      'L':['patch.void.light_removal=false']}.get(case,[])
-        if case=='D' and not a.reclamation: p.error('D needs --reclamation')
         key = case+'-'+heap
         out = a.results/(key+'.json')
         if out.exists(): raise FileExistsError(out)
