@@ -59,12 +59,28 @@ public final class Diagnostics implements Overdrive.SideSetup {
         if (WaterMotes.budget!=null) WaterMotes.budget.tick();
     }
 
+    private static int counter(String value) {
+        try { return Integer.parseInt(value); }
+        catch (NumberFormatException unavailable) { return -1; }
+    }
+
+    private void sample(Minecraft mc) {
+        String text=mc.field_71438_f.func_72723_d();
+        int end=text.indexOf('/');
+        int entities=text.startsWith("E: ") && end>3 ? counter(text.substring(3,end)) : -1;
+        watchdog.renderSample(entities,counter(mc.field_71452_i.func_78869_b()));
+    }
+
     @SubscribeEvent public void render(TickEvent.RenderTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
         World world = Minecraft.func_71410_x().field_71441_e;
         if (world != null) {
             if (WaterMotes.budget!=null) WaterMotes.budget.frame(System.nanoTime());
-            watchdog.frame(world.field_72996_f.size(), world.field_147482_g.size());
+            if (Bootstrap.settings.renderDiagnostics && watchdog.renderSampleDue(System.nanoTime()))
+                sample(Minecraft.func_71410_x());
+            MoteBudget b = WaterMotes.budget;
+            watchdog.frame(world.field_72996_f.size(), world.field_147482_g.size(),
+                    b==null ? 0 : b.reduced, b==null ? 0 : b.limit);
             inWorld = true;
         } else if (inWorld) {
             watchdog.disconnect();

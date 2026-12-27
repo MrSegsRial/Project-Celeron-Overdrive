@@ -13,6 +13,8 @@ public final class Watchdog {
     private final Series ticks = new Series(200), periods = new Series(200), frames = new Series(240);
     private long tickStart, lastTick, lastFrame, lastWorldRead;
     private Thread server, client;
+    private long reduced;
+    private int moteLimit;
     private Counts counts;
     private Benchmark run;
     private Sampler sampler;
@@ -73,7 +75,18 @@ public final class Watchdog {
     }
 
     // Called on the render thread only. Never inspect client worlds from a server event.
-    public synchronized void frame(int entities, int tiles) {
+    public synchronized boolean renderSampleDue(long now) {
+        return run!=null && run.rendering!=null && run.rendering.due(now);
+    }
+
+    public synchronized void renderSample(int entities, int particles) {
+        if (run!=null && run.rendering!=null) run.rendering.sample(entities,particles);
+    }
+
+    public synchronized void frame(int entities, int tiles, long reduced, int limit) {
+        this.reduced=reduced;
+        moteLimit=limit;
+        if (run!=null && run.rendering!=null) run.rendering.budget(reduced,limit);
         long now = System.nanoTime();
         client = Thread.currentThread();
         if (lastFrame != 0) frames.add(now - lastFrame);
@@ -95,7 +108,7 @@ public final class Watchdog {
     public synchronized String start(int seconds) {
         if (run != null || exporting) return status();
         if (seconds < 1 || seconds > 3600) return "Duration must be 1 to 3600 seconds";
-        run = new Benchmark(seconds, counts, server, client);
+        run = new Benchmark(seconds, counts, server, client, reduced);
         lastSamples = null;
         Settings s = Bootstrap.settings;
         if ((s.sampleStacks || s.extended) && server != null) {
@@ -151,6 +164,7 @@ public final class Watchdog {
         frames.clear();
         server = client = null;
         counts = null;
+        reduced=moteLimit=0;
         lastSamples = null;
         tickStart = lastTick = lastFrame = lastWorldRead = 0;
     }
@@ -182,6 +196,7 @@ public final class Watchdog {
             lines.add((server == null ? "Client" : "Server") + " entities " + counts.entities
                     + "   tiles " + counts.tileEntities + "   chunks " + value(counts.chunks));
         }
+        if (moteLimit>0) lines.add("Water motes " + moteLimit + "/tick   reduced " + reduced);
         Map<PatchRegistry.State,Integer> totals = Benchmark.patchCounts(Bootstrap.registry.snapshot());
         lines.add("Applied " + totals.get(PatchRegistry.State.APPLIED) + "   skipped " + totals.get(PatchRegistry.State.SKIPPED)
                 + "   disabled " + totals.get(PatchRegistry.State.DISABLED) + "   failed " + totals.get(PatchRegistry.State.FAILED));

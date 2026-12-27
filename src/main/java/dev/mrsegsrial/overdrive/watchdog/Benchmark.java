@@ -17,9 +17,13 @@ final class Benchmark {
     private long lastFrame, lastTick;
 
     private final VmProbe probe;
+    final RenderStats rendering;
 
-    Benchmark(int seconds, Watchdog.Counts counts, Thread server, Thread client) {
-        data.put("schemaVersion", 2);
+    Benchmark(int seconds, Watchdog.Counts counts, Thread server, Thread client, long reduced) {
+        data.put("schemaVersion", 3);
+        rendering = client!=null && Bootstrap.settings.renderDiagnostics
+                ? new RenderStats(client.getId(),reduced) : null;
+        data.put("renderDiagnosticsRequested",Bootstrap.settings.renderDiagnostics);
         data.put("processRssStartBytes", VmProbe.residentBytes());
         probe = new VmProbe(server, client);
         data.put("requestedSeconds", seconds);
@@ -44,6 +48,7 @@ final class Benchmark {
     void end(Watchdog.Counts counts, Map<String,Integer> samples, Map<String,Object> details, String reason) {
         double seconds = (System.nanoTime() - started) / 1e9;
         data.put("elapsedSeconds", seconds);
+        data.put("rendering", rendering==null ? null : rendering.snapshot());
         probe.finish(data, seconds);
         data.put("extendedSamples", details);
         data.put("stopReason", reason);
@@ -59,7 +64,7 @@ final class Benchmark {
         data.put("estimatedServerStackHits", samples);
         data.put("measurementNotes", "Null = unavailable. Frame and tick rates use complete event intervals. "
                 + "MSPT spans Forge server START to END. Percentiles use the most recent percentileWindow values. "
-                + "Allocation rates cover the named threads only. GC pauses are observed serial/parallel collection durations in ms. Late notifications can be missed. Stack hits are estimates. World counts refresh once per second.");
+                + "Allocation rates cover the named threads only. GC pauses are observed serial/parallel collection durations in ms. Client CPU spans the whole client thread. Entity and particle counts sample game counters twice per second. Late notifications can be missed. Stack hits are estimates. World counts refresh once per second.");
     }
 
     static Map<PatchRegistry.State,Integer> patchCounts(List<PatchRegistry.Entry> entries) {
