@@ -52,3 +52,27 @@ All require Forge 14.23.5.2860 and a matching method fingerprint. Use patch.<id>
 | spectre.quad_bounds | OVERDRIVE | BlockModelRenderer.func_187494_a | Client only. Length query, transformed instruction checks |
 
 Mekanism's basic machine update checks its machine type when disabled blocks are destroyed. The metadata lookup clones a 39-entry array. The patch keeps the scan and first-match behavior. No recipe, transport, fluid or energy code changes. GregTech CEu already caches recipe state and some facing lookups. AE2 grid storage depends on live invalidation. No additional cache was justified. Secondary adapters remain inactive.
+
+## Phantom additions
+
+These targets are client-only on 1.12.2 Forge 14.23.5.2860. Each has its own patch.<id> veto. The first three use the same non-escaping snapshot and method digest checks as the Reclamation loops. No renderer, shader or texture library is installed.
+
+| ID | Minimum | Target | Validation and limits |
+|---|---|---|---|
+| spectre.flat_faces | BALANCED | net.minecraft.client.renderer.BlockModelRenderer.func_187497_c | One six-face loop in flat lighting. Checked Forge bytecode and integrated launch. Lighting, visibility checks and the final null-face call stay intact. No gain when another renderer bypasses this path. |
+| spectre.model_faces | BALANCED | net.minecraft.client.renderer.BlockModelRenderer.func_187495_a | One six-face model loop. Real Forge method transformed and loaded. Does not cache quads or GL state. |
+| forgeheart.ae2_cable_faces | BALANCED | appeng.tile.networking.CableBusTESR.render(AEBaseTile,double,double,double,float,int,float) | AE2 rv6-stable-7 only. Preserves all six getPart calls and dynamic render arguments. 4,096 mask checks and real client load. No complete cable scene or shader validation. |
+| spectre.water_motes | OVERDRIVE plus explicit true | net.minecraft.client.particle.ParticleManager.func_78873_a | Exact Forge queue instructions including null guard. Only the vanilla ParticleSuspend class on the client thread is limited. F8 and F9 stress fixture. A pack reusing that exact ambient effect for signals should keep this off. |
+
+## Runtime matrix
+
+| Installation | Observed coverage |
+|---|---|
+| Forge 2860 without optional mods | Dedicated server lab and individual vetoes. No forced client dependencies. |
+| BetterFps 1.4.8 | Software-rendered singleplayer, F8 and F9 with the water budget on and off. |
+| BetterFps 1.4.8 plus AE2 rv6-stable-7 | Client applied both model loops, quad bounds, water budget and cable renderer. |
+| Mekanism 1.12.2-9.8.3.390, AE2 rv6-stable-7, GTCEu 2.8.10-beta and CodeChickenLib 3.2.3.358 | Dedicated fixture. See the test report. Duplicate copper and tin recipe warnings preclude general recipe compatibility claims. |
+| OptiFine, Nothirium, VanillaFix and other detected projects | Untested. Strict input checks can reject earlier rewrites. Later transformations and alternate renderers remain outside the guard. |
+| Other Mekanism or AE2 builds | No adapter registration for different version strings. Covered by gating tests, no unsupported-build runtime certification. |
+
+The AE2 method was inspected in the LGPL-licensed rv6-1.12 source and verified against the released JAR. The adapter uses the project's own loop transformation. Neither AE2 implementation code nor any content JAR is distributed. The lab reads a local copy at test time.

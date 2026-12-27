@@ -41,3 +41,9 @@ A first reload compared the last sample to a later save. Forge finished queued t
 No physical N4020 test, full pack, authenticated multiplayer, prolonged soak, network topology, fluid, multiblock or autocrafting validation. Sampling is optional and can significantly affect results. See the benchmark report for regressions.
 
 The isolated mixed retry passed with Mekanism 9.8.3.390, GTCEu 2.8.10-beta, CodeChickenLib 3.2.3.358 and AE2 rv6-stable-7. The smelters produced 1,600 ingots. The LV furnace produced four items before exhausting its 2,048 EU. The powered ME chest accepted 12 cobblestone. Forge reported duplicate copper and tin recipes between mods. These recipes were outside this workload.
+
+## Phantom release candidate
+
+The offline clean Java 8 Gradle build and labJar completed. All 21 JUnit tests passed with zero failures, errors or skips. New checks include explicit budget gating, strict Forge queue matching and repeat rejection, admission resets, unaffected effects, hysteresis, frame sample limits and unavailable metrics. The isolated AE2 check repeated the callback and allocation results. Rebuilding produced a byte-identical mod JAR with SHA-256 dac7d00804f45b5176e1628f05564e40835726468075885fe5cae7f22dfea9d9.
+
+See [Phantom measurements](phantom.md) and [runtime matrix](compatibility.md#runtime-matrix). The time-limited, disposable singleplayer tests covered F8 visibility, F9 timed and manual exports, saving, renderer loading and particle queue limits. BetterFPS ran in all three clients. The AE2 launch used the final binary. The virtual display lacks narrator natives and authenticated profile access. The stand-alone adapter test uses Log4j's fallback logger. No compatibility with other renderer replacements is inferred.

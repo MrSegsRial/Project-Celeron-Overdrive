@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.0.3 Phantom · The Rising Festival (release candidate)
+Added two guarded model face loops, an optional AE2 cable renderer patch, a default-off adaptive underwater particle limit and WATCHDOG schema 3 client measurements. Expanded the lab with profile comparisons, individual vetoes, lighting and equipment checks, a particle fixture and isolated AE2 callback tests.
+
 ## 0.0.2 Reclamation
 Added two lighting optimizations, equipment iteration, quad bounds and a verified Mekanism adapter. Added extended WATCHDOG sampling, allocation rates, RSS, GC notifications and a reproducible server laboratory. Corrected BetterFPS 1.4.8 detection.
 

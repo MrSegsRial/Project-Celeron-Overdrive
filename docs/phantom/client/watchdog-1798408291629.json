@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 3,
+  "renderDiagnosticsRequested": true,
+  "processRssStartBytes": 1452236800,
+  "requestedSeconds": 12,
+  "startEpochMillis": 1798408291629,
+  "heapStart": {
+    "usedBytes": 577253720,
+    "committedBytes": 853016576,
+    "maxBytes": 1431830528,
+    "gcCount": 36,
+    "gcMillis": 11989
+  },
+  "worldStart": {
+    "scope": "local server, all loaded dimensions",
+    "entities": 39,
+    "tileEntities": 0,
+    "chunks": 256
+  },
+  "elapsedSeconds": 12.034477904,
+  "rendering": {
+    "clientThreadCpuMs": 1460.46077,
+    "gpuMs": null,
+    "tileRendererCalls": null,
+    "chunkRebuilds": null,
+    "culledObjects": null,
+    "entitySamples": 23,
+    "meanRenderGlobalEntities": 1.7391304347826086,
+    "particleSamples": 23,
+    "meanActiveParticles": 25.434782608695652,
+    "waterMotesReduced": 19200,
+    "lastMoteLimitPerTick": 16
+  },
+  "serverAllocatedBytesPerSecond": 1.774211874443108E7,
+  "clientAllocatedBytesPerSecond": 3622319.833709672,
+  "gcPauseNotificationsSupported": true,
+  "gcPauses": {
+    "observations": 1,
+    "percentileWindow": 1,
+    "meanMs": 46.0,
+    "p50Ms": 46.0,
+    "p95Ms": 46.0,
+    "p99Ms": 46.0
+  },
+  "processRssEndBytes": 1451991040,
+  "extendedSamples": null,
+  "stopReason": "duration reached",
+  "worldEnd": {
+    "scope": "local server, all loaded dimensions",
+    "entities": 40,
+    "tileEntities": 0,
+    "chunks": 256
+  },
+  "heapEnd": {
+    "usedBytes": 502892592,
+    "committedBytes": 851968000,
+    "maxBytes": 1431830528,
+    "gcCount": 37,
+    "gcMillis": 12035
+  },
+  "gcCountDelta": 1,
+  "gcMillisDelta": 46,
+  "averageFps": 26.955295927497055,
+  "frameIntervals": {
+    "observations": 321,
+    "percentileWindow": 321,
+    "meanMs": 37.09846119626168,
+    "p50Ms": 29.295299,
+    "p95Ms": 69.455411,
+    "p99Ms": 97.480328
+  },
+  "averageTps": 19.994788835989667,
+  "serverTickDurations": {
+    "observations": 240,
+    "percentileWindow": 240,
+    "meanMs": 10.905769716666667,
+    "p50Ms": 6.599212,
+    "p95Ms": 44.833175,
+    "p99Ms": 53.742797
+  },
+  "estimatedServerStackHits": null,
+  "measurementNotes": "Null \u003d unavailable. Frame and tick rates use complete event intervals. MSPT spans Forge server START to END. Percentiles use the most recent percentileWindow values. Allocation rates cover the named threads only. GC pauses are observed serial/parallel collection durations in ms. Client CPU spans the whole client thread. Entity and particle counts sample game counters twice per second. Late notifications can be missed. Stack hits are estimates. World counts refresh once per second.",
+  "minecraft": "1.12.2",
+  "forge": "14.23.5.2860",
+  "java": "1.8.0_514",
+  "profile": "OVERDRIVE",
+  "stackSamplingRequested": false,
+  "sampleLimitSeconds": 15,
+  "environment": {
+    "mods": {
+      "FML": "8.0.99.99",
+      "appliedenergistics2": "rv6-stable-7",
+      "celeronoverdrive": "0.0.3",
+      "forge": "14.23.5.2860",
+      "mcp": "9.42",
+      "minecraft": "1.12.2",
+      "phantommotes": "1"
+    },
+    "detected": [
+      "BetterFPS"
+    ],
+    "integrations": {
+      "advancedrocketry": "absent",
+      "appliedenergistics2": "registered, see individual patch states",
+      "enderio": "absent",
+      "gregtech": "absent",
+      "hbm": "absent",
+      "immersiveengineering": "absent",
+      "industrialforegoing": "absent",
+      "mekanism": "absent",
+      "nuclearcraft": "absent",
+      "opencomputers": "absent",
+      "thermalexpansion": "absent"
+    }
+  },
+  "patches": [
+    {
+      "id": "void.facing_random",
+      "target": "net.minecraft.util.EnumFacing",
+      "method": "func_176741_a(Ljava/util/Random;)Lnet/minecraft/util/EnumFacing;",
+      "requirement": "Forge 14.23.5.2860, vanilla SRG instruction shape and private values clone",
+      "engine": "VOID",
+      "minimum": "SAFE",
+      "state": "APPLIED",
+      "reason": "verified"
+    },
+    {
+      "id": "void.facing_vector",
+      "target": "net.minecraft.util.EnumFacing",
+      "method": "func_176737_a(FFF)Lnet/minecraft/util/EnumFacing;",
+      "requirement": "Forge 14.23.5.2860, vanilla SRG instruction shape and private values clone",
+      "engine": "VOID",
+      "minimum": "BALANCED",
+      "state": "APPLIED",
+      "reason": "verified"
+    },
+    {
+      "id": "void.raw_light",
+      "target": "net.minecraft.world.World",
+      "method": "func_175638_a(Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/world/EnumSkyBlock;)I",
+      "requirement": "Forge 14.23.5.2860, verified read-only loop",
+      "engine": "VOID",
+      "minimum": "SAFE",
+      "state": "APPLIED",
+      "reason": "verified"
+    },
+    {
+      "id": "void.light_removal",
+      "target": "net.minecraft.world.World",
+      "method": "func_180500_c(Lnet/minecraft/world/EnumSkyBlock;Lnet/minecraft/util/math/BlockPos;)Z",
+      "requirement": "Forge 14.23.5.2860, verified read-only loop",
+      "engine": "VOID",
+      "minimum": "SAFE",
+      "state": "APPLIED",
+      "reason": "verified"
+    },
+    {
+      "id": "chronos.equipment",
+      "target": "net.minecraft.entity.EntityLivingBase",
+      "method": "func_70071_h_()V",
+      "requirement": "Forge 14.23.5.2860, verified read-only loop",
+      "engine": "CHRONOS",
+      "minimum": "BALANCED",
+      "state": "APPLIED",
+      "reason": "verified"
+    },
+    {
+      "id": "spectre.flat_faces",
+      "target": "net.minecraft.client.renderer.BlockModelRenderer",
+      "method": "func_187497_c(Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/client/renderer/block/model/IBakedModel;Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/client/renderer/BufferBuilder;ZJ)Z",
+      "requirement": "Forge 14.23.5.2860, verified read-only loop",
+      "engine": "SPECTRE",
+      "minimum": "BALANCED",
+      "state": "APPLIED",
+      "reason": "verified"
+    },
+    {
+      "id": "spectre.model_faces",
+      "target": "net.minecraft.client.renderer.BlockModelRenderer",
+      "method": "func_187495_a(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/client/renderer/block/model/IBakedModel;FFFF)V",
+      "requirement": "Forge 14.23.5.2860, verified read-only loop",
+      "engine": "SPECTRE",
+      "minimum": "BALANCED",
+      "state": "APPLIED",
+      "reason": "verified"
+    },
+    {
+      "id": "spectre.quad_bounds",
+      "target": "net.minecraft.client.renderer.BlockModelRenderer",
+      "method": "func_187494_a(Lnet/minecraft/block/state/IBlockState;[ILnet/minecraft/util/EnumFacing;[FLjava/util/BitSet;)V",
+      "requirement": "Forge 14.23.5.2860, verified read-only loop",
+      "engine": "SPECTRE",
+      "minimum": "OVERDRIVE",
+      "state": "APPLIED",
+      "reason": "verified"
+    },
+    {
+      "id": "spectre.water_motes",
+      "target": "net.minecraft.client.particle.ParticleManager",
+      "method": "func_78873_a(Lnet/minecraft/client/particle/Particle;)V",
+      "requirement": "Forge 14.23.5.2860 unmodified null guard and particle queue, opt-in",
+      "engine": "SPECTRE",
+      "minimum": "OVERDRIVE",
+      "state": "APPLIED",
+      "reason": "verified"
+    },
+    {
+      "id": "forgeheart.ae2_cable_faces",
+      "target": "appeng.tile.networking.CableBusTESR",
+      "method": "render(Lappeng/tile/AEBaseTile;DDDFIF)V",
+      "requirement": "Forge 14.23.5.2860, verified read-only loop, AE2 rv6-stable-7 client",
+      "engine": "FORGEHEART",
+      "minimum": "BALANCED",
+      "state": "APPLIED",
+      "reason": "verified"
+    }
+  ],
+  "patchCounts": {
+    "APPLIED": 10,
+    "SKIPPED": 0,
+    "DISABLED": 0,
+    "FAILED": 0
+  }
+}
