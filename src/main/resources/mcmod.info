@@ -1,8 +1,8 @@
 [{
   "modid":"celeronoverdrive",
   "name":"Celeron Overdrive",
-  "version":"0.0.2",
+  "version":"0.0.3",
   "mcversion":"1.12.2",
-  "description":"Reclamation | WATCHDOG diagnostics and guarded optimizations for low-end systems.",
+  "description":"Phantom | WATCHDOG diagnostics and guarded optimizations for low-end systems.",
   "authorList":["MrSegsRial"]
 }]

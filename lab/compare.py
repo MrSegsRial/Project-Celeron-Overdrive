@@ -24,7 +24,7 @@ def matrix(directory):
         case,heap = variant.split('-')
         mods = dict(d['mods'])
         version = mods.pop('celeronoverdrive',None)
-        assert version == (None if case=='A' else '0.0.1' if case=='C' else '0.0.2'), file
+        assert version == (None if case=='A' else '0.0.1' if case=='C' else '0.0.2' if case=='D' else '0.0.3'), file
         layout = (d['origin'], mods, d['java'], d['warmupTicksPerSize'], [(w['lanes'],len(w['tickNs'])) for w in d['windows']])
         if configs.setdefault(heap,layout) != layout:
             raise ValueError('Different workload in '+file.name)
@@ -32,7 +32,7 @@ def matrix(directory):
         for i,w in enumerate(d['windows']):
             assert w['active']==w['lanes'] and len(w['serverThreadBytes']) == len(w['tickNs'])
             stats = {k:w.get(k) for k in ('lanes','active','ingots','coal','transfers','stateHash',
-                'mekanismIngots','mekanismStoredJ','mekanismState','tiles','loadedEntities','lightHash')}
+                'mekanismIngots','mekanismStoredJ','mekanismState','tiles','loadedEntities','lightHash','gtStoredEU','gtOutput','aePowered','aeInputRemaining','aeCell')}
             if references.setdefault((heap,i),stats)!=stats:
                 raise ValueError('Different machine state in '+file.name+' window '+str(i))
             groups[w['lanes']].append(w)
@@ -47,7 +47,7 @@ def matrix(directory):
                 gcCount=sum(w['gcCount'] for w in windows), heapEnd=windows[-1]['heapUsed'],
                 startupMs=d['startupMs'], lastIngots=windows[-1]['ingots'], lastTransfers=windows[-1]['transfers']))
     for r in rows:
-        for reference in ('A','B','C','D'):
+        for reference in ('A','B','C','D','E','F'):
             baseline = next((v for v in rows if v['lanes']==r['lanes'] and
                 v['variant']==reference+r['variant'][1:]),None)
             if baseline:

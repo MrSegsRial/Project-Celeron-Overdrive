@@ -7,7 +7,7 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.*;
 import net.minecraftforge.fml.common.event.*;
 
-@Mod(modid = "celeronoverdrive", name = "Celeron Overdrive", version = "0.0.2", dependencies = "before:mekanism",
+@Mod(modid = "celeronoverdrive", name = "Celeron Overdrive", version = "0.0.3", dependencies = "before:mekanism",
      acceptedMinecraftVersions = "[1.12.2]", acceptableRemoteVersions = "*")
 public final class Overdrive {
     public interface SideSetup { void install(Watchdog watchdog); }

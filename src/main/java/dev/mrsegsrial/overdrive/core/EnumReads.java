@@ -40,6 +40,16 @@ public final class EnumReads extends PatchRegistry.Patch {
                 "net.minecraft.entity.EntityLivingBase", "func_70071_h_()V",
                 "net/minecraft/inventory/EntityEquipmentSlot",
                 "47e755c1b243f729013265ce660ee59001133d83198728766c85c78145118591"));
+        registry.register(new EnumReads("spectre.flat_faces", SPECTRE, BALANCED,
+                "net.minecraft.client.renderer.BlockModelRenderer",
+                "func_187497_c(Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/client/renderer/block/model/IBakedModel;"
+                + "Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/math/BlockPos;"
+                + "Lnet/minecraft/client/renderer/BufferBuilder;ZJ)Z",
+                FACE, "7abf341c9371f7085430f6674e325f3ea1da91aedc89a3e29d9fd98ba93297b9"));
+        registry.register(new EnumReads("spectre.model_faces", SPECTRE, BALANCED,
+                "net.minecraft.client.renderer.BlockModelRenderer",
+                "func_187495_a(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/client/renderer/block/model/IBakedModel;FFFF)V",
+                FACE, "7e5ed1311d3085dd64e32c6e487b91a1f4de31f05922b32640e86a03d10164d9"));
         registry.register(new EnumReads("spectre.quad_bounds", SPECTRE, OVERDRIVE,
                 "net.minecraft.client.renderer.BlockModelRenderer",
                 "func_187494_a(Lnet/minecraft/block/state/IBlockState;[ILnet/minecraft/util/EnumFacing;[FLjava/util/BitSet;)V",

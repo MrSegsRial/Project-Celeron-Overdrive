@@ -5,7 +5,8 @@ p = argparse.ArgumentParser()
 p.add_argument('server', type=Path, help='Forge installation with your accepted eula.txt')
 p.add_argument('old', type=Path, help='0.0.1 release jar')
 p.add_argument('results', type=Path)
-p.add_argument('--cases', default='ABCDEF')
+p.add_argument('--cases', default='ABCDEFGH')
+p.add_argument('--reclamation',type=Path,help='0.0.2 jar for D')
 p.add_argument('--heaps', default='1536,2048')
 p.add_argument('--extra', nargs='*', type=Path, default=[])
 p.add_argument('--reload', action='store_true', help='restart and validate Mekanism inventories and energy')
@@ -22,7 +23,11 @@ assert 'eula=true' in (server/'eula.txt').read_text().splitlines(), 'Accept the 
 forge = 'forge-1.12.2-14.23.5.2860-universal.jar'
 for heap in a.heaps.split(','):
     for case in a.cases:
-        profile = dict(A='SAFE', B='SAFE', C='SAFE', D='SAFE', E='BALANCED', F='OVERDRIVE')[case]
+        profile = dict(A='SAFE', B='SAFE', C='SAFE', D='SAFE', E='SAFE', F='BALANCED', G='OVERDRIVE', H='OVERDRIVE', I='BALANCED', J='BALANCED', K='SAFE', L='SAFE')[case]
+        overrides = {'H':['patch.spectre.water_motes=true'], 'I':['patch.chronos.equipment=false'],
+                     'J':['patch.void.facing_vector=false'], 'K':['patch.void.raw_light=false'],
+                     'L':['patch.void.light_removal=false']}.get(case,[])
+        if case=='D' and not a.reclamation: p.error('D needs --reclamation')
         key = case+'-'+heap
         out = a.results/(key+'.json')
         if out.exists(): raise FileExistsError(out)
@@ -34,7 +39,7 @@ for heap in a.heaps.split(','):
             (d/'LAB_ONLY').touch()
             (d/'mods').mkdir()
             (d/'config').mkdir()
-            (d/'config/celeronoverdrive.properties').write_text('profile='+profile+'\npatches='+str(case!='B').lower()+'\n'+'\n'.join(a.setting)+'\n')
+            (d/'config/celeronoverdrive.properties').write_text('profile='+profile+'\npatches='+str(case!='B').lower()+'\n'+'\n'.join(overrides+a.setting)+'\n')
             (d/'server.properties').write_text(f"""server-ip=127.0.0.1
 server-port={a.port}
 level-type=FLAT
@@ -49,7 +54,7 @@ online-mode=true
 """)
             mods = [root/'build/lab/observer.jar'] + a.extra
             if case != 'A':
-                mods.append(a.old if case=='C' else root/'build/libs/celeronoverdrive-0.0.2.jar')
+                mods.append(a.old if case=='C' else a.reclamation if case=='D' else root/'build/libs/celeronoverdrive-0.0.3.jar')
             for jar in mods: shutil.copy(jar, d/'mods')
             cmd = ['java','-Xms512m','-Xmx'+heap+'m','-XX:ActiveProcessorCount=2',
                    '-Dterminal.jline=false','-Dterminal.ansi=false','-Dfml.disableVersionCheck=true',
