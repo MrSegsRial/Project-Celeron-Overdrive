@@ -49,3 +49,11 @@ All recorded windows had active lanes and matching fuel, transfer, output, state
 ### WORLDKEEPER
 
 In all nine server launches Forge attributed 23 or 25 cascading loads to HBM in dimension 0, from 15 or 16 distinct source chunks. The most distant recorded offsets reached two chunks along an axis. The raw JSON records offsets as dimension followed by destination minus source coordinates. The control reproduces this behavior. Warning count is not a timer, and variation at a fixed seed limits throughput comparisons. The measured load rate includes fresh generation and other startup work. No generation order, random source, structure placement or log behavior changed. Any fix requires tracing an individual generator on a disposable copy and comparing generated structures before and after.
+
+## Optional diagnostics and compatibility checks
+
+Two [standalone dedicated-server exports](survival/diagnostics/) on Forge 2859 and a 1,536 MiB heap recorded six samples on timed completion and three on manual stop. Both reported unavailable post-GC bytes with no in-window collection. The server ran without content mods, accepted commands and shut down normally.
+
+A separate [OptiFine survey](survival/diagnostics/survey1-watchdog.json) enabled OVERDRIVE, the particle toggle and additional diagnostics. Both fill operations succeeded. Adding 32 empty AE2 drives and 32 idle HBM electric furnaces raised the final client tile count from 166 to 230. All six eligible non-SPECTRE changes applied, including the AE2 cable renderer. All four SPECTRE targets declined due to the two G6 pre1 class deltas. No patch failed. The test does not show cable rendering costs or confirm processing rates in a powered network.
+
+HEAPWATCH collected ten readings in ten seconds. Its one 84 ms notification agrees with 84.30 ms in the corresponding GC log. The reported post-GC heap was 570,203,008 bytes. No major collection occurred in the window. The 76 sampling attempts included five HBM furnace tickable frame hits. These are sampled stacks, not direct timings. Stack capture alone accumulated 822 ms of wall time including scheduling delays. Leave sampling off for performance comparisons. No active particles were counted in the 19 observations.
