@@ -516,5 +516,34 @@
     "vintagefix-0.7.2.jar": "33a16df8fe94bb625a41bc20d7d3d4629b63c6a53e95119715db5e969982b65b"
   },
   "patchLog": [],
-  "cascadeWarnings": 25
+  "cascadeWarnings": 25,
+  "logDiagnostics": {
+    "counts": {
+      "Unable to parse metadata from hbm:": 0,
+      "Mod added a tree entry after memory optimization!": 0,
+      "Mixin apply failed": 0,
+      "InvalidInjectionException": 0,
+      "InjectionError": 0,
+      "Method overwrite conflict": 0,
+      "OptiFine detected, there may be issues": 0
+    },
+    "cascades": 25,
+    "hbmSourceChunks": 16,
+    "hbmDestinationChunks": 25,
+    "hbmOffsets": {
+      "0:-1,-1": 6,
+      "0:-1,-2": 1,
+      "0:-1,0": 5,
+      "0:0,-1": 8,
+      "0:0,-2": 2,
+      "0:0,1": 1,
+      "0:1,-1": 1,
+      "0:1,1": 1
+    },
+    "observations": [
+      "Calling tweak class org.spongepowered.asm.mixin.EnvironmentStateTweaker",
+      "Calling tweak class org.spongepowered.asm.launch.MixinTweaker",
+      "Warning - Open GL 3.3 not supported! Disabling 3.3 effects..."
+    ]
+  }
 }

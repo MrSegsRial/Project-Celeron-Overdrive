@@ -1,3 +1,7 @@
+# SURVIVAL test record
+
+See [Forge 2859 results, checks and remaining hardware tests](survival.md). Earlier results below apply to their original builds.
+
 # Awakening test record
 
 Test environment — Linux x86-64 cloud machine, two-CPU quota, Amazon Corretto 1.8.0_514, Gradle 8.10.2, Minecraft 1.12.2, Forge 14.23.5.2860. Separate client and server JVMs each used `-Xmx1536m`. No additional content mods. Worlds were disposable Superflat saves.

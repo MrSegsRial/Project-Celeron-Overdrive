@@ -529,5 +529,34 @@
     "spectre.water_motes DISABLED (profile or configuration)",
     "forgeheart.ae2_cable_faces DISABLED (profile or configuration)"
   ],
-  "cascadeWarnings": 23
+  "cascadeWarnings": 23,
+  "logDiagnostics": {
+    "counts": {
+      "Unable to parse metadata from hbm:": 0,
+      "Mod added a tree entry after memory optimization!": 0,
+      "Mixin apply failed": 0,
+      "InvalidInjectionException": 0,
+      "InjectionError": 0,
+      "Method overwrite conflict": 0,
+      "OptiFine detected, there may be issues": 0
+    },
+    "cascades": 23,
+    "hbmSourceChunks": 15,
+    "hbmDestinationChunks": 23,
+    "hbmOffsets": {
+      "0:-1,-1": 6,
+      "0:-1,-2": 1,
+      "0:-1,0": 5,
+      "0:0,-1": 7,
+      "0:0,-2": 2,
+      "0:0,1": 1,
+      "0:1,1": 1
+    },
+    "observations": [
+      "Calling tweak class org.spongepowered.asm.mixin.EnvironmentStateTweaker",
+      "Calling tweak class org.spongepowered.asm.launch.MixinTweaker",
+      "Warning - Open GL 3.3 not supported! Disabling 3.3 effects...",
+      "Detected performance projects [MixinBooter, Universal Tweaks, VintageFix]"
+    ]
+  }
 }

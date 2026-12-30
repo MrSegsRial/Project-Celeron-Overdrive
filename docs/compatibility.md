@@ -1,6 +1,6 @@
 # Compatibility
 
-Target Minecraft 1.12.2, Java 8 and Forge 14.23.5.2860. Other Forge builds fail the patch version check. The runtime JAR uses SRG names directly. A deobfuscated MCP development launcher is outside the test matrix.
+Target Minecraft 1.12.2, Java 8 and Forge 14.23.5.2859. Other Forge builds fail the patch version check. The runtime JAR uses SRG names directly. A deobfuscated MCP development launcher is outside the test matrix.
 
 ## Vanilla changes
 
@@ -17,7 +17,7 @@ Any rewrite of the clone pattern, backing field access or target instruction pat
 
 ## Detection
 
-The report checks Forge IDs or selected classpath resources for OptiFine, FoamFix, VanillaFix, BetterFPS, Phosphor, VintageFix, CensoredASM / LoliASM, AI Improvements, Universal Tweaks, Nothirium and MixinBooter. Presence alone does not disable a patch. Shaded, renamed or transformed projects may escape detection. No pairwise mod compatibility certification has been performed.
+The report checks Forge IDs or selected classpath resources for OptiFine, FoamFix, VanillaFix, BetterFPS, Phosphor, VintageFix, CensoredASM / LoliASM, AI Improvements, Universal Tweaks, Nothirium MixinBooter, ConfigAnytime, MixinBootstrap, RenderLib, Entity Culling and spark. Presence alone does not disable a patch. Shaded, renamed or transformed projects may escape detection. No pairwise mod compatibility certification has been performed.
 
 ## Other FORGEHEART investigations
 
@@ -41,7 +41,7 @@ Before implementation, inspect licensed source for the exact build, reproduce th
 
 ## Additional patch inventory since Awakening
 
-All require Forge 14.23.5.2860 and a matching method fingerprint. Use patch.<id>=false and restart to veto any single patch. Each replaces a private read-only enum iteration or length query with one class-local snapshot. Mods that extend enums at runtime should disable the affected patch. See the benchmark report for combined measurements.
+All require Forge 14.23.5.2859 and a matching method fingerprint. Use patch.<id>=false and restart to veto any single patch. Each replaces a private read-only enum iteration or length query with one class-local snapshot. Mods that extend enums at runtime should disable the affected patch. See the benchmark report for combined measurements.
 
 | ID | Minimum | Exact target | Scope and validation |
 |---|---|---|---|
@@ -55,7 +55,7 @@ Mekanism's basic machine update checks its machine type when disabled blocks are
 
 ## Phantom additions
 
-These targets are client-only on 1.12.2 Forge 14.23.5.2860. Each has its own patch.<id> veto. The first three use the same non-escaping snapshot and method digest checks as the Reclamation loops. No renderer, shader or texture library is installed.
+These targets are client-only on 1.12.2 Forge 14.23.5.2859. Each has its own patch.<id> veto. The first three use the same non-escaping snapshot and method digest checks as the Reclamation loops. No renderer, shader or texture library is installed.
 
 | ID | Minimum | Target | Validation and limits |
 |---|---|---|---|
@@ -64,7 +64,11 @@ These targets are client-only on 1.12.2 Forge 14.23.5.2860. Each has its own pat
 | forgeheart.ae2_cable_faces | BALANCED | appeng.tile.networking.CableBusTESR.render(AEBaseTile,double,double,double,float,int,float) | AE2 rv6-stable-7 only. Preserves all six getPart calls and dynamic render arguments. 4,096 mask checks and real client load. No complete cable scene or shader validation. |
 | spectre.water_motes | OVERDRIVE plus explicit true | net.minecraft.client.particle.ParticleManager.func_78873_a | Exact Forge queue instructions including null guard. Only the vanilla ParticleSuspend class on the client thread is limited. F8 and F9 stress fixture. A pack reusing that exact ambient effect for signals should keep this off. |
 
-## Runtime matrix
+## SURVIVAL runtime matrix
+
+See the [2859 test matrix](survival.md). A visible OptiFine transformer and the corresponding class delta veto the block model or particle patch before any rewrite. These checks cover the G6 pre1 paths `patch/bvo.class.xdelta` and `patch/btg.class.xdelta`. Strict method verification still applies to other targets. This is a precaution against renderer overlap, not a guarantee about later bytecode edits.
+
+## Historical 2860 runtime matrix through PHANTOM
 
 | Installation | Observed coverage |
 |---|---|

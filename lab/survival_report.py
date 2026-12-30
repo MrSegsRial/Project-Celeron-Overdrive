@@ -9,6 +9,7 @@ def stats(samples):
 
 def gc_report(path):
     pauses=[]
+    timestamps=[]
     after_full=[]
     after=[]
     before=[]
@@ -16,17 +17,21 @@ def gc_report(path):
         if not re.match(r'^\d+\.\d+: \[(Full )?GC ',line): continue
         m=re.search(r'\] (\d+)K->(\d+)K\((\d+)K\), .*?([0-9]+\.[0-9]+) secs\]',line)
         if not m: raise ValueError(line)
+        timestamps.append(float(line.split(":")[0]))
         pauses.append(float(m[4])*1000)
         before.append(int(m[1])*1024)
         after.append(int(m[2])*1024)
         if '[Full GC' in line: after_full.append(after[-1])
-    return dict(count=len(pauses),totalMs=sum(pauses),pauseMs=stats(pauses),
+    span=timestamps[-1]-timestamps[0] if timestamps else 0
+    return dict(eventsPerSecond=(len(timestamps)-1)/span if span else None,
+                count=len(pauses),totalMs=sum(pauses),pauseMs=stats(pauses),
                 peakBeforeGcBytes=max(before,default=None),lastAfterGcBytes=after[-1] if after else None,
                 lastAfterFullGcBytes=after_full[-1] if after_full else None)
 
 def summarize(directory):
     baseline=None
     result={}
+    builds={}
     for f in sorted(directory.glob('[ABC][0-9]*.json')):
         data=json.loads(f.read_text())
         key=f.stem
@@ -35,17 +40,23 @@ def summarize(directory):
         if version!={'A':None,'B':'0.0.3','C':'0.0.4'}[key[0]] or mods['forge']!='14.23.5.2859':
             raise ValueError('unexpected versions '+key)
         jars={n:h for n,h in data['jars'].items() if not n.startswith('celeronoverdrive-')}
+        if version:
+            artifact=data['jars']['celeronoverdrive-'+version+'.jar']
+            if builds.setdefault(version,artifact)!=artifact: raise ValueError('different builds '+key)
         layout=[mods,jars,data['flags']]
         r=dict(startupMs=data['startupMs'],peakRssBytes=data['peakRssBytes'],gc=gc_report(f.with_suffix('.gc')),
                cascadeWarnings=data['cascadeWarnings'])
         if 'framesNs' in data:
             times=data['framesNs']
-            layout.extend([data['xyz'],data['yawPitch'],len(times)])
-            r.update(fps=len(times)*1e9/sum(times),frameMs=stats([x/1e6 for x in times]),
+            layout.extend([data['xyz'],data['yawPitch'],len(times),data['tiles'],data['entities']])
+            if data['clientBytes']<0: raise ValueError('client allocation unavailable')
+            r.update(worldReadyMs=data['worldReadyMs'],entities=data['entities'],tiles=data['tiles'],
+                     framesOver50ms=sum(x>50_000_000 for x in times),
+                     fps=len(times)*1e9/sum(times),frameMs=stats([x/1e6 for x in times]),
                      clientBytesPerSecond=data['clientBytes']*1e9/sum(times),
                      peakHeapBytes=data['peakFrameHeap'],peakCommittedBytes=data['peakFrameCommitted'])
         else:
-            checks=('lanes','age','active','ingots','transfers','coal','stateHash','lightHash','tiles')
+            checks=('lanes','age','active','ingots','transfers','coal','stateHash','lightHash','tiles','loadedEntities')
             layout.extend([data['origin'],data['warmupTicksPerSize'],
                            [[len(w['tickNs'])]+[w[k] for k in checks] for w in data['windows']]])
             r.update(chunks=data['startupChunks'],startupChunkLoadsPerSecond=data['startupChunkLoadsPerSecond'],

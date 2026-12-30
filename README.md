@@ -1,17 +1,15 @@
-# Celeron Overdrive · 0.0.3 Phantom · The Rising Festival
+# Celeron Overdrive · 0.0.4 SURVIVAL
 
-**NO CYCLE WASTED. NO BYTE SPARED. NO FRAME SURRENDERED.**
+**Testing candidate for Minecraft 1.12.2, Forge 14.23.5.2859 and Java 8 x64.** Use SAFE for the first launch. Validation on the N4020 and N5030 is pending. There is no stable 0.0.4 release.
 
-A standalone Java 8 mod for Minecraft 1.12.2 with Forge 14.23.5.2860. WATCHDOG measures local performance. The default SAFE profile reduces temporary arrays in direction and lighting queries. BALANCED can also optimize Mekanism 9.8.3.390 machine lookups. The project targets low-memory industrial packs, including 4 GB machines with a Celeron N4020. Performance on that hardware has not been established.
+This standalone client and server mod reduces temporary arrays in verified direction and lighting queries. WATCHDOG records frame intervals, server ticks and JVM activity. The optional HEAPWATCH extension adds sampled heap peaks and post-collection measurements. No gameplay updates are skipped.
 
-In the [Reclamation cloud laboratory](docs/benchmarks.md), v0.0.2 SAFE cut measured server-thread allocations by 48.8% versus Forge at 1,000 lanes with synchronized lamp updates. That comparison covers a lighting-heavy server workload. The result does not predict pack FPS or total process memory. Some configurations had slower tick tails.
-
-Read the [Phantom results and limitations](docs/phantom.md) before choosing a profile. Reclamation is preserved at tag v0.0.2. This build is a release candidate.
+See the [pack comparison and compatibility notes](docs/survival.md) and [raw measurements](docs/survival/measurements.md). Forge 2860 experiments remain under [PHANTOM](docs/phantom.md) and [RECLAMATION](docs/benchmarks.md). The SURVIVAL patch guards require 2859.
 
 ## Install
 
 1. Back up your saves and use a disposable world for testing. Install the exact Forge build above.
-2. Place `celeronoverdrive-0.0.3.jar` in the instance's `mods/` directory. Remove older copies. No content mods are required.
+2. Place `celeronoverdrive-0.0.4.jar` in the instance's `mods/` directory. Remove older copies. No content mods are required.
 3. Launch once to generate [config/celeronoverdrive.properties](src/main/resources/celeronoverdrive.properties). Restart after editing any property. The client and dedicated server each use their own file.
 
 Either side can run independently. The mod has no network channel. A remote client sees local frames, JVM statistics and client entity counts. Run the command on the server to obtain server data. Singleplayer combines both sides in one report.
@@ -43,6 +41,8 @@ Use `patch.<id>=false` to veto any one patch, for example `patch.void.raw_light=
 
 Set `benchmarkSeconds` for F9 and the command default. During a recording, `sampleStacks=true` samples the local server for up to `sampleSeconds` (1–120, default 15). Alternatively `extendedProfiling=true` enables sampling with entity and tickable update class breakdowns and package-owner estimates. Both switches default off. Stack capture can be costly. Leave both off for timing comparisons. The HUD uses `--` and JSON uses `null` for unavailable values. See [measurement boundaries](docs/architecture.md).
 
+Set `heapWatch=true` before launch for roughly one heap reading per second during a recording, plus extra GC details. Check the exported `heapWatch` section. Thread allocation rates are included independently when available. No setting triggers a collection.
+
 ### Optional client settings
 
 - For detailed F9 reports set `renderDiagnostics=true`. CPU time covers the entire client thread. Active particles and Minecraft's entity counter are sampled twice a second. Unsupported metrics such as GPU time are null.
@@ -52,7 +52,7 @@ Forge warns that the combined mod/coremod JAR is unsigned. Verify its source bef
 
 ## Repeatable comparison
 
-The [automated laboratory](lab/README.md) builds disposable test worlds and compares Forge, disabled patches, Awakening Reclamation SAFE and the Phantom profiles. To compare two WATCHDOG exports use `python3 lab/compare.py before.json after.json`. Review workload and settings before interpreting any delta.
+The [SURVIVAL laboratory](lab/SURVIVAL.md) compares the filtered modpack alone, with PHANTOM and with SURVIVAL in disposable worlds. To compare two WATCHDOG exports use `python3 lab/compare.py before.json after.json`. Review workload and settings before interpreting any delta.
 
 1. Use fresh copies of the same disposable save, identical mod versions, Java flags, heap, graphics settings and render distance. Record the CPU, GPU and pack version alongside each file.
 2. Start with `patches=false` with `sampleStacks=false` and `extendedProfiling=false`. Stand at a fixed location facing the same machines. Let chunks settle and allow five minutes for JVM warm-up.
@@ -62,10 +62,10 @@ The [automated laboratory](lab/README.md) builds disposable test worlds and comp
 
 ## Build
 
-Use a JDK 8 installation and set `JAVA_HOME`. Run `./gradlew clean build` or `gradlew.bat clean build` on Windows. The output is `build/libs/celeronoverdrive-0.0.3.jar`. HTML test results are in `build/reports/tests/test/index.html`.
+Use a JDK 8 installation and set `JAVA_HOME`. Run `./gradlew clean build` or `gradlew.bat clean build` on Windows. The output is `build/libs/celeronoverdrive-0.0.4.jar`. HTML test results are in `build/reports/tests/test/index.html`.
 
 The first build downloads Gradle 8.10.2, public game and Forge artifacts, MCP SRG mappings, SpecialSource and compile/test libraries. The build checks pinned downloads and remaps local build copies into Forge's production namespace. It does not install Minecraft or package game classes. The game and development artifacts remain subject to their respective licenses.
 
 [Architecture and metrics](docs/architecture.md) · [Compatibility](docs/compatibility.md) · [Tests](docs/tests.md) · [Roadmap](docs/roadmap.md)
 
-[Changelog](CHANGELOG.md) · [Known limitations](docs/tests.md#known-limitations) · [Lab results](docs/benchmarks.md)
+[Changelog](CHANGELOG.md) · [Known limitations](docs/tests.md#known-limitations) · [Lab results](docs/survival/measurements.md)

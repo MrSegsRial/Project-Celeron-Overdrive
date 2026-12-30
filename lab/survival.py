@@ -43,7 +43,10 @@ def main():
     p.add_argument('--cases', default='ABC')
     p.add_argument('--trial',type=int,default=1)
     p.add_argument('--client',action='store_true')
+    p.add_argument('--survey',action='store_true',help='separate local profiling run with scene and JFR')
     a=p.parse_args()
+    if a.survey and (not a.client or a.cases!='C'):
+        p.error('--survey requires --client --cases C')
     out=a.output.resolve()
     out.mkdir(exist_ok=True,parents=True)
     src=a.installation.resolve()
@@ -63,9 +66,17 @@ def main():
             if case=='B': jars.append(a.phantom)
             elif case=='C': jars.append(root/'build/libs/celeronoverdrive-0.0.4.jar')
             elif case!='A': raise ValueError(case)
+            if a.survey:
+                key='survey'+str(a.trial)
+                if (out/(key+'.json')).exists(): raise FileExistsError(key)
+                jars.append(root/'build/lab/survey.jar')
+                (d/'config/celeronoverdrive.properties').write_text(
+                    'profile=OVERDRIVE\nheapWatch=true\nrenderDiagnostics=true\nextendedProfiling=true\npatch.spectre.water_motes=true\n')
             if a.client:
                 from client_run import client
                 cmd=client(src,d,flags,jars)
+                if a.survey:
+                    cmd.insert(1,'-XX:StartFlightRecording=settings=profile,dumponexit=true,filename='+str(out/(key+'.jfr')))
             else:
                 for f in [forge,'minecraft_server.1.12.2.jar','libraries']: (d/f).symlink_to((src/f).resolve())
                 if 'eula=true' not in (src/'eula.txt').read_text().splitlines(): raise ValueError('Accepted EULA required')
@@ -75,4 +86,7 @@ def main():
                 cmd=['java',*flags,'-Dlab.disposable=true','-Dlab.variant='+key,'-Dlab.warm=20','-Dlab.length=25','-jar',forge,'nogui']
             for f in jars: shutil.copy(f,d/'mods')
             run(cmd,d,out,key)
+            if a.survey:
+                watchdog,=(d/'celeronoverdrive').glob('watchdog-*.json')
+                shutil.copy(watchdog,out/(key+'-watchdog.json'))
 if __name__=='__main__': main()
