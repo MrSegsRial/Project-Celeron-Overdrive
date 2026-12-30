@@ -17,7 +17,7 @@ final class FacingPatch extends PatchRegistry.Patch {
         super(vector ? "void.facing_vector" : "void.facing_random", PatchRegistry.Engine.VOID,
                 vector ? Settings.Profile.BALANCED : Settings.Profile.SAFE, OWNER.replace('/', '.'),
                 (vector ? "func_176737_a(FFF)" : "func_176741_a(Ljava/util/Random;)") + FACE,
-                "Forge 14.23.5.2860, vanilla SRG instruction shape and private values clone");
+                "Forge 14.23.5.2859, vanilla SRG instruction shape and private values clone");
         this.vector = vector;
     }
 
@@ -27,7 +27,7 @@ final class FacingPatch extends PatchRegistry.Patch {
     }
 
     @Override protected byte[] verifiedTransform(byte[] input) {
-        if (!"14.23.5.2860".equals(ForgeVersion.getVersion())) return null;
+        if (!"14.23.5.2859".equals(ForgeVersion.getVersion())) return null;
         ClassNode node = new ClassNode();
         new ClassReader(input).accept(node, 0);
         if (!OWNER.equals(node.name) || (node.access & ACC_ENUM) == 0) return null;

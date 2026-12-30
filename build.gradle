@@ -1,7 +1,7 @@
 plugins { id 'java' }
 
 group = 'dev.mrsegsrial'
-version = '0.0.3'
+version = '0.0.4'
 java {
     sourceCompatibility = JavaVersion.VERSION_1_8
     targetCompatibility = JavaVersion.VERSION_1_8
@@ -13,10 +13,10 @@ repositories { mavenCentral() }
 def cache = file('.gradle/overdrive')
 def mc = 'https://libraries.minecraft.net/'
 def forge = 'https://maven.minecraftforge.net/'
-def fv = '1.12.2-14.23.5.2860'
+def fv = '1.12.2-14.23.5.2859'
 def artifacts = [
     'client.jar': ['https://piston-data.mojang.com/v1/objects/0f275bc1547d01fa5f56ba34bdc87d981ee12daf/client.jar','8ada07da5ee77dad3527bd7278fbd05ee1fc8a597813b216a871a2d7d64cc64f'],
-    'forge.jar': [forge+"net/minecraftforge/forge/$fv/forge-$fv-universal.jar",'cd3fbf85d7ca744507fd6a37a41b90122d43e616a4f8962332b1b658655e8a64'],
+    'forge.jar': [forge+"net/minecraftforge/forge/$fv/forge-$fv-universal.jar",'bd8314729d787e35164476d75afb337afb9783917e4f6fa1f77f049adba22f2d'],
     'mappings.zip': [forge+'de/oceanlabs/mcp/mcp/1.12.2/mcp-1.12.2-srg.zip','bea27218818448851594889bf7d984df614ffc698bbe41599dd6237d627e3782'],
     'remapper.jar': ['https://repo.maven.apache.org/maven2/net/md-5/SpecialSource/1.11.4/SpecialSource-1.11.4-shaded.jar','e2cab24b1c12400ad73b15972bb21e4273a0dc7081c8b3c136ddfdd824c78518'],
     'launch.jar': [mc+'net/minecraft/launchwrapper/1.12/launchwrapper-1.12.jar','57f402b626d16cc2705bf2a37add7adbb074f0ca3b3102fa6e23aa303dae682f'],

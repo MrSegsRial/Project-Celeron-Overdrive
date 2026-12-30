@@ -13,11 +13,11 @@ final class ParticlePatch extends PatchRegistry.Patch {
         super(ID, PatchRegistry.Engine.SPECTRE, Settings.Profile.OVERDRIVE,
                 "net.minecraft.client.particle.ParticleManager",
                 "func_78873_a(Lnet/minecraft/client/particle/Particle;)V",
-                "Forge 14.23.5.2860 unmodified null guard and particle queue, opt-in");
+                "Forge 14.23.5.2859 unmodified null guard and particle queue, opt-in");
     }
 
     protected byte[] verifiedTransform(byte[] input) {
-        if (!"14.23.5.2860".equals(ForgeVersion.getVersion())) return null;
+        if (!"14.23.5.2859".equals(ForgeVersion.getVersion())) return null;
         ClassNode type = new ClassNode();
         new ClassReader(input).accept(type,0);
         if (!target.equals(type.name.replace('/','.'))) return null;

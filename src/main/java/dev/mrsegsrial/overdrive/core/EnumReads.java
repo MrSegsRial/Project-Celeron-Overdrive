@@ -23,7 +23,7 @@ public final class EnumReads extends PatchRegistry.Patch {
     EnumReads(String id, PatchRegistry.Engine engine, Settings.Profile profile,
               String target, String name, String type, String fingerprint) {
         super(id, engine, profile, target, name,
-                "Forge 14.23.5.2860, verified read-only loop" +
+                "Forge 14.23.5.2859, verified read-only loop" +
                 (MACHINE.equals(type) ? ", Mekanism 1.12.2-9.8.3.390" :
                  engine == FORGEHEART ? ", AE2 rv6-stable-7 client" : ""));
         enumName = type;
@@ -83,7 +83,7 @@ public final class EnumReads extends PatchRegistry.Patch {
     }
 
     @Override protected byte[] verifiedTransform(byte[] input) throws Exception {
-        if (!"14.23.5.2860".equals(ForgeVersion.getVersion())) return null;
+        if (!"14.23.5.2859".equals(ForgeVersion.getVersion())) return null;
         ClassReader reader = new ClassReader(input);
         ClassNode check = new ClassNode();
         reader.accept(check, ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES);
