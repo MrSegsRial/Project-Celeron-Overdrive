@@ -46,33 +46,33 @@ See [method and limitations](../survival.md) before interpreting these results. 
 
 ## Client
 
-2 launches per case. Each column gives the median of per-launch results. Differences use unrounded medians. Positive means a larger value.
+3 launches per case. Each column gives the median of per-launch results. Differences use unrounded medians. Positive means a larger value.
 
 | Metric | A control | B PHANTOM | C SURVIVAL | C vs A | C vs B |
 |---|---:|---:|---:|---:|---:|
-| Startup s | 101.30 | 93.30 | 96.37 | -4.9% | +3.3% |
-| Observed peak RSS MiB | 2078.10 | 2079.54 | 2036.49 | -2.0% | -2.1% |
-| Peak sampled heap MiB | 856.24 | 992.32 | 966.78 | +12.9% | -2.6% |
-| Peak sampled committed MiB | 1329.00 | 1229.75 | 1297.75 | -2.4% | +5.5% |
-| Peak before GC MiB | 992.61 | 1031.58 | 976.64 | -1.6% | -5.3% |
-| Last after GC MiB | 475.77 | 475.98 | 477.88 | +0.4% | +0.4% |
-| Last after full GC MiB | 475.77 | 475.98 | 477.88 | +0.4% | +0.4% |
-| GC events | 73.50 | 68.50 | 74.00 | +0.7% | +8.0% |
-| GC events/s | 0.52 | 0.51 | 0.54 | +3.7% | +6.5% |
-| GC p50 ms | 83.53 | 68.46 | 68.68 | -17.8% | +0.3% |
-| GC p95 ms | 1419.84 | 1261.93 | 1259.13 | -11.3% | -0.2% |
-| GC p99 ms | 2279.31 | 2265.62 | 2156.79 | -5.4% | -4.8% |
-| GC maximum ms | 2279.31 | 2265.62 | 2156.79 | -5.4% | -4.8% |
-| GC total ms | 17224.46 | 16315.47 | 15405.41 | -10.6% | -5.6% |
-| Cascading warnings | 25.00 | 24.00 | 23.00 | -8.0% | -4.2% |
-| World ready s | 117.79 | 111.88 | 114.14 | -3.1% | +2.0% |
-| FPS | 24.46 | 23.30 | 24.12 | -1.4% | +3.5% |
-| Frame p50 ms | 38.66 | 40.09 | 38.78 | +0.3% | -3.3% |
-| Frame p95 ms | 57.08 | 62.46 | 58.64 | +2.7% | -6.1% |
-| Frame p99 ms | 94.04 | 118.24 | 102.10 | +8.6% | -13.6% |
-| Frame maximum ms | 199.23 | 165.02 | 155.31 | -22.0% | -5.9% |
-| Frames over 50 ms | 43.00 | 55.50 | 55.50 | +29.1% | +0.0% |
-| Client thread MiB/s | 0.95 | 0.91 | 0.93 | -1.8% | +2.8% |
+| Startup s | 105.98 | 98.81 | 97.57 | -7.9% | -1.3% |
+| Observed peak RSS MiB | 2088.88 | 2049.73 | 2054.41 | -1.6% | +0.2% |
+| Peak sampled heap MiB | 985.53 | 985.78 | 976.40 | -0.9% | -1.0% |
+| Peak sampled committed MiB | 1298.00 | 1252.00 | 1290.00 | -0.6% | +3.0% |
+| Peak before GC MiB | 998.71 | 1015.94 | 997.90 | -0.1% | -1.8% |
+| Last after GC MiB | 475.21 | 479.56 | 479.30 | +0.9% | -0.1% |
+| Last after full GC MiB | 475.21 | 479.56 | 479.30 | +0.9% | -0.1% |
+| GC events | 74.00 | 69.00 | 73.00 | -1.4% | +5.8% |
+| GC events/s | 0.50 | 0.50 | 0.53 | +6.4% | +6.3% |
+| GC p50 ms | 85.96 | 70.05 | 68.80 | -20.0% | -1.8% |
+| GC p95 ms | 1442.06 | 1378.33 | 1179.29 | -18.2% | -14.4% |
+| GC p99 ms | 2280.83 | 2267.63 | 2079.56 | -8.8% | -8.3% |
+| GC maximum ms | 2280.83 | 2267.63 | 2079.56 | -8.8% | -8.3% |
+| GC total ms | 18091.42 | 16558.19 | 16069.01 | -11.2% | -3.0% |
+| Cascading warnings | 25.00 | 23.00 | 23.00 | -8.0% | +0.0% |
+| World ready s | 123.37 | 114.92 | 115.41 | -6.5% | +0.4% |
+| FPS | 25.24 | 23.23 | 23.97 | -5.0% | +3.2% |
+| Frame p50 ms | 37.78 | 41.33 | 39.58 | +4.8% | -4.2% |
+| Frame p95 ms | 55.62 | 59.84 | 59.67 | +7.3% | -0.3% |
+| Frame p99 ms | 79.37 | 76.43 | 123.86 | +56.1% | +62.1% |
+| Frame maximum ms | 178.48 | 154.35 | 156.86 | -12.1% | +1.6% |
+| Frames over 50 ms | 38.00 | 57.00 | 60.00 | +57.9% | +5.3% |
+| Client thread MiB/s | 0.98 | 0.95 | 0.94 | -3.8% | -1.1% |
 
 ## Optifine
 

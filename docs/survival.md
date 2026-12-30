@@ -2,7 +2,7 @@
 
 [Measurements](survival/measurements.md) · [Raw files](survival/) · [Reproduction](../lab/SURVIVAL.md) · [Patch inventory](compatibility.md)
 
-Development results are provisional while repetitions run. Do not install this test candidate on a valuable save.
+Use disposable worlds only. **Test the server first.** The synthetic server workload used fewer temporary bytes per tick, but the standard client had worse frame tails. This candidate is awaiting N4020 and N5030 tests.
 
 ## What changed
 
@@ -42,7 +42,7 @@ The Overdrive core plugin requests sorting index 1101. Class fingerprints or ins
 
 Across nine separate launches the 1,000-lane stage used a median 10,446 KiB/tick for the control, 10,611 for PHANTOM and 6,541 for SURVIVAL. This is a reduction of 37.4% against the control and 38.4% against PHANTOM. Measured server-thread throughput fell from 57.85 to 40.37 MiB/s despite more ticks completed per second. The 100- and 500-lane reductions per tick against the control were 26.8% and 30.4%.
 
-The 1,000-lane median of mean tick times was 167.78, 170.31 and 156.73 ms respectively. Median TPS rose from 5.70 to 6.18 against the control. This fixture still misses a 50 ms tick budget by a wide margin. The p95 tick time improved against A but was 4.1% worse than B. The median run's GC p95 was 20.6% below A, heavily influenced by startup. Process RSS was 4.24 MiB higher than A. There is no 100 MB process-memory win. Synchronized lamp updates make this a favorable workload for the two light propagation changes. The experiment cannot attribute the full effect to either method individually.
+The 1,000-lane median of mean tick times was 167.78, 170.31 and 156.73 ms respectively. Median TPS rose from 5.70 to 6.18 against the control. This fixture still misses a 50 ms tick budget by a wide margin. The p95 tick time improved against A but was 4.1% worse than B. The median of per-run GC p95 values was 20.6% below A, heavily influenced by startup. Process RSS was 4.24 MiB higher than A. There is no 100 MB process-memory win. Synchronized lamp updates make this a favorable workload for the two light propagation changes. The experiment cannot attribute the full effect to either method individually.
 
 All recorded windows had active lanes and matching fuel, transfer, output, state and light checks. The final snapshot had 100 ingots, 14,400 transfers, 1,000 coal, inventory and progress hash `93bd3f18351c9e55` and light hash `5f52a2fead168581`. These checks cover the observed slices. They cannot prove save safety in every world or correct operation of every mod.
 
@@ -57,3 +57,9 @@ Two [standalone dedicated-server exports](survival/diagnostics/) on Forge 2859 a
 A separate [OptiFine survey](survival/diagnostics/survey1-watchdog.json) enabled OVERDRIVE, the particle toggle and additional diagnostics. Both fill operations succeeded. Adding 32 empty AE2 drives and 32 idle HBM electric furnaces raised the final client tile count from 166 to 230. All six eligible non-SPECTRE changes applied, including the AE2 cable renderer. All four SPECTRE targets declined due to the two G6 pre1 class deltas. No patch failed. The test does not show cable rendering costs or confirm processing rates in a powered network.
 
 HEAPWATCH collected ten readings in ten seconds. Its one 84 ms notification agrees with 84.30 ms in the corresponding GC log. The reported post-GC heap was 570,203,008 bytes. No major collection occurred in the window. The 76 sampling attempts included five HBM furnace tickable frame hits. These are sampled stacks, not direct timings. Stack capture alone accumulated 822 ms of wall time including scheduling delays. Leave sampling off for performance comparisons. No active particles were counted in the 19 observations.
+
+## Client findings
+
+With the standard pack the median launch averaged 25.24 FPS without Overdrive, 23.23 with PHANTOM and 23.97 with SURVIVAL. Median p95 frame time was 55.62, 59.84 and 59.67 ms. SURVIVAL was 5.0% slower by FPS and had 7.3% worse p95 versus A, with 60 intervals over 50 ms versus 38. The median p99 rose from 79.37 to 123.86 ms. C3 had 164 intervals over 50 ms. A 360-interval p99 depends on the fourth slowest interval. The short samples and shared software renderer limit attribution. Keep the regression visible until longer physical runs resolve it.
+
+Client process peak RSS fell by 34.47 MiB relative to A, short of the 100 MB target. GC p95 fell 18.2% including startup. Less time in the tail of full-process GC measurements did not translate into better in-world frame tails. A dedicated server can run this mod without requiring a client installation.
