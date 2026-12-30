@@ -1,0 +1,170 @@
+[
+  {
+    "file": "!configanytime-3.0.jar",
+    "sha256": "29fe190f0d1bb0b3841b2b9f315a5d561cab9f587df6164a0205440540577575",
+    "bytes": 5201,
+    "server": true,
+    "client": true,
+    "metadataVersion": "3.0"
+  },
+  {
+    "file": "!mixinbooter-12.8.jar",
+    "sha256": "0b17a324b05e0d6ab5ba33c8088e636c1ff3c6bac9233b72fa4c88b576523446",
+    "bytes": 2619342,
+    "server": true,
+    "client": true,
+    "metadataVersion": "12.8"
+  },
+  {
+    "file": "Apotheosis-1.12.2-1.12.5.jar",
+    "sha256": "d9821d82367b07ad41984ccedd5078bab3f69d2ee36226c161697406647fdf23",
+    "bytes": 471338,
+    "server": true,
+    "client": true,
+    "metadataVersion": "1.12.2-1.12.5"
+  },
+  {
+    "file": "AppleSkin-mc1.12-1.0.14.jar",
+    "sha256": "4bbd37edecff0b420ab0eea166b5d7b4b41a9870bfb8647bf243140dc57f101e",
+    "bytes": 33683,
+    "server": true,
+    "client": true,
+    "metadataVersion": "1.0.14"
+  },
+  {
+    "file": "Hwyla-1.8.26-B41_1.12.2.jar",
+    "sha256": "e9ddecd4920ee9a57e11e4b43fb1dd395bbf37e276be726a99a2590272304124",
+    "bytes": 453778,
+    "server": true,
+    "client": true,
+    "metadataVersion": "1.8.26"
+  },
+  {
+    "file": "Jade-0.1.0.jar",
+    "sha256": "53076b9523f5fd450b8bbadde776546c00565880e3e4ac01f3d01a6471b00b0c",
+    "bytes": 28775,
+    "server": false,
+    "client": true,
+    "metadataVersion": null
+  },
+  {
+    "file": "MouseTweaks-2.10.1-mc1.12.2.jar",
+    "sha256": "5e13315f4e0d0c96b1f9b800a42fecb89f519aca81d556c91df617c8751aa575",
+    "bytes": 80528,
+    "server": false,
+    "client": true,
+    "metadataVersion": "2.10.1"
+  },
+  {
+    "file": "Nothirium-1.12.2-0.4.9-beta.jar",
+    "sha256": "a86e5aa4fd09b6fd782da9d797ca9e4ab32de4453cf762e1aa3212dfb9e27d12",
+    "bytes": 208286,
+    "server": false,
+    "client": true,
+    "metadataVersion": "0.4.9-beta"
+  },
+  {
+    "file": "OpenComputers-MC1.12.2-1.8.10+258943363.jar",
+    "sha256": "9ba075d1bbdebe0c253bd6594deedcb81cdec3158ec7afc6c76ff8f5986c6816",
+    "bytes": 16641399,
+    "server": true,
+    "client": true,
+    "metadataVersion": "1.8.10"
+  },
+  {
+    "file": "Placebo-1.12.2-1.6.1.jar",
+    "sha256": "6fe241d316a61314aad22ab80664a1741a2c8f1b2368d73723b62ecc41dfeb0f",
+    "bytes": 77207,
+    "server": true,
+    "client": true,
+    "metadataVersion": "1.12.2-1.6.1"
+  },
+  {
+    "file": "RenderLib-1.12.2-1.4.5.jar",
+    "sha256": "eeca6dc4ef5acf3069e4b8747e4dbfa253323cc44cd90c8ddb6d70587fe0d35f",
+    "bytes": 290334,
+    "server": false,
+    "client": true,
+    "metadataVersion": "1.4.5"
+  },
+  {
+    "file": "UniversalTweaks-1.12.2-1.21.0.jar",
+    "sha256": "9386ed5a00cc8b86ae5369a8c0d71ae8fa12711ad419767c2a7da1977c7f7870",
+    "bytes": 2021938,
+    "server": true,
+    "client": true,
+    "metadataVersion": "1.21.0"
+  },
+  {
+    "file": "_MixinBootstrap-1.1.0.jar",
+    "sha256": "17c589aad9907d4ba56d578d502afa80aac1ba2fa8677e8b4d06c019c41d7731",
+    "bytes": 1119478,
+    "server": true,
+    "client": true,
+    "metadataVersion": null
+  },
+  {
+    "file": "_NTM-Extended-1.12.2-3.0.3.jar",
+    "sha256": "5896489ee26e53fa38d99e443ba4b88c6ea9a22b59832b5f29bd83b500f4354c",
+    "bytes": 61014705,
+    "server": true,
+    "client": true,
+    "metadataVersion": null
+  },
+  {
+    "file": "appliedenergistics2-rv6-stable-7.jar",
+    "sha256": "e7f7fbf6caaf6206dbd958fb8f9185f874a405289e62ae3e97209b455a89fb1a",
+    "bytes": 4062630,
+    "server": true,
+    "client": true,
+    "metadataVersion": "rv6-stable-7"
+  },
+  {
+    "file": "backpack-3.0.2-1.12.2.jar",
+    "sha256": "f0c699d83808fe952357b77b5396746cf55b7bdbe28a43800ba3a1f1091df41e",
+    "bytes": 236435,
+    "server": true,
+    "client": true,
+    "metadataVersion": "3.0.2-1.12.2"
+  },
+  {
+    "file": "corpse-1.12.2-1.0.8.jar",
+    "sha256": "d3993121fb8a11cd50b20b18bd259e9b5b11ffd57e2559415ab06ceb6751958e",
+    "bytes": 67966,
+    "server": true,
+    "client": true,
+    "metadataVersion": "1.12.2-1.0.8"
+  },
+  {
+    "file": "entityculling-1.12.2-1.6.3.jar",
+    "sha256": "1b44014b44cef0e31b6fc618fb195ba110db11dcebb0952e0877492b4cb2d478",
+    "bytes": 41478,
+    "server": false,
+    "client": true,
+    "metadataVersion": "1.6.3"
+  },
+  {
+    "file": "jei_1.12.2-4.24.0.1043.jar",
+    "sha256": "eb65563002f7b148154275dfbafe76270e889568394a067a60dbed0a410e657d",
+    "bytes": 743469,
+    "server": true,
+    "client": true,
+    "metadataVersion": "4.24.0.1043"
+  },
+  {
+    "file": "spark-forge.jar",
+    "sha256": "c77a59d84d68dd32f8394f7e0cf21e229db36c220c8f2f82bcffd832f1ffdaea",
+    "bytes": 2827422,
+    "server": true,
+    "client": true,
+    "metadataVersion": "1.6.3"
+  },
+  {
+    "file": "vintagefix-0.7.2.jar",
+    "sha256": "33a16df8fe94bb625a41bc20d7d3d4629b63c6a53e95119715db5e969982b65b",
+    "bytes": 1045123,
+    "server": true,
+    "client": true,
+    "metadataVersion": "0.7.2"
+  }
+]

@@ -40,6 +40,22 @@ public final class Observer {
     private Machines machines;
     private Factory factory;
 
+    private long firstChunk, lastChunk, peakHeap, peakCommitted;
+    private int chunks;
+
+    @Mod.EventHandler public void loading(net.minecraftforge.fml.common.event.FMLServerAboutToStartEvent e) {
+        if (Boolean.getBoolean("lab.disposable") && new File("LAB_ONLY").isFile()) {
+            MinecraftForge.EVENT_BUS.register(new StartupChunks());
+        }
+    }
+    public final class StartupChunks {
+        @SubscribeEvent public void load(net.minecraftforge.event.world.ChunkEvent.Load event) {
+            if (server!=null || event.getWorld().field_72995_K) return;
+            lastChunk=System.nanoTime();
+            if (chunks++==0) firstChunk=lastChunk;
+        }
+    }
+
     @Mod.EventHandler public void boot(FMLServerStartedEvent e) {
         if (!Boolean.getBoolean("lab.disposable") || !new File("LAB_ONLY").isFile()) return;
         server = FMLCommonHandler.instance().getMinecraftServerInstance();
@@ -49,6 +65,8 @@ public final class Observer {
         z = spawn.func_177952_p() - 32;
         world.func_82736_K().func_82764_b("doMobSpawning","false");
         report.put("startupMs", ManagementFactory.getRuntimeMXBean().getUptime());
+        report.put("startupChunks",chunks);
+        report.put("startupChunkLoadsPerSecond",lastChunk>firstChunk ? (chunks-1)*1e9/(lastChunk-firstChunk) : null);
         report.put("origin", Arrays.asList(x,z));
         report.put("maxHeapBytes", Runtime.getRuntime().maxMemory());
         report.put("warmupTicksPerSize", warm);
@@ -159,6 +177,9 @@ public final class Observer {
             return;
         }
         long end = System.nanoTime();
+        Runtime vm=Runtime.getRuntime();
+        peakHeap=Math.max(peakHeap,vm.totalMemory()-vm.freeMemory());
+        peakCommitted=Math.max(peakCommitted,vm.totalMemory());
         if (++age <= warm) return;
         nanos[index] = end-start;
         bytes[index] = allocated()-allocated;
@@ -172,6 +193,9 @@ public final class Observer {
         row.put("tps", (length-1)*1e9/(start-first));
         row.put("gcMs", gc(true)-gc);
         row.put("gcCount", gc(false)-collections);
+        row.put("heapCommitted",vm.totalMemory());
+        row.put("peakTickHeap",peakHeap);
+        row.put("peakTickCommitted",peakCommitted);
         row.put("heapUsed", Runtime.getRuntime().totalMemory()-Runtime.getRuntime().freeMemory());
         long hash = 1;
         int ingots = 0, transfers = 0, fuel = 0, active = 0;
