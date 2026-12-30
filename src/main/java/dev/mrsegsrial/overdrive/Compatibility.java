@@ -21,6 +21,11 @@ public final class Compatibility {
         detect("AI Improvements", null, "aiimprovements");
         detect("Universal Tweaks", null, "universaltweaks");
         detect("Nothirium", null, "nothirium");
+        detect("RenderLib", "meldexun.renderlib.asm.RenderLibPlugin", "renderlib");
+        detect("Entity Culling", "dev.tr7zw.entityculling.EntityCullingEarlyLoader", "entityculling");
+        detect("ConfigAnytime", "com.cleanroommc.configanytime.ConfigAnytimePlugin", "configanytime");
+        detect("MixinBootstrap", "io.github.lxgaming.mixin.launch.MixinBootstrap");
+        detect("spark", null, "spark");
         detect("MixinBooter", "zone.rong.mixinbooter.MixinBooterPlugin", "mixinbooter");
         Bootstrap.LOG.info("Detected performance projects {}", detected);
     }

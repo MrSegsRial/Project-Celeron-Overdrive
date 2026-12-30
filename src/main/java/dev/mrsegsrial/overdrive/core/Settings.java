@@ -7,7 +7,7 @@ import java.util.*;
 public final class Settings {
     public enum Profile { SAFE, BALANCED, OVERDRIVE, WAAAAAGH }
     public final Profile profile;
-    public final boolean adapters, sampleStacks, extended, renderDiagnostics;
+    public final boolean adapters, sampleStacks, extended, renderDiagnostics, heapWatch;
     public final int waterMotesPerTick;
     public final int benchmarkSeconds, sampleSeconds;
     private final Properties properties = new Properties();
@@ -25,6 +25,7 @@ public final class Settings {
         adapters = flag("adapters", true);
         extended = flag("extendedProfiling", false);
         renderDiagnostics = flag("renderDiagnostics",false);
+        heapWatch = flag("heapWatch",false);
         waterMotesPerTick = seconds("waterMotesPerTick",16,256);
         sampleStacks = flag("sampleStacks", false);
         benchmarkSeconds = seconds("benchmarkSeconds", 60, 3600);

@@ -25,21 +25,24 @@ final class Benchmark {
                 ? new RenderStats(client.getId(),reduced) : null;
         data.put("renderDiagnosticsRequested",Bootstrap.settings.renderDiagnostics);
         data.put("processRssStartBytes", VmProbe.residentBytes());
-        probe = new VmProbe(server, client);
+        probe = new VmProbe(server, client, Bootstrap.settings.heapWatch);
         data.put("requestedSeconds", seconds);
         data.put("startEpochMillis", System.currentTimeMillis());
         data.put("heapStart", before);
         data.put("worldStart", counts);
         started = System.nanoTime();
+        if (probe.heap!=null) probe.heap.sample(started);
         deadline = started + seconds * 1_000_000_000L;
     }
 
     void frame(long now) {
+        if (probe.heap!=null) probe.heap.sample(now);
         if (lastFrame != 0) frames.add(now - lastFrame);
         lastFrame = now;
     }
 
     void tick(long start, long duration) {
+        if (probe.heap!=null) probe.heap.sample(start);
         if (lastTick != 0) periods.add(start - lastTick);
         lastTick = start;
         ticks.add(duration);

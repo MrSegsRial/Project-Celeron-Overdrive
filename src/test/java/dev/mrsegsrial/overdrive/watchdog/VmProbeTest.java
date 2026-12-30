@@ -13,7 +13,7 @@ public class VmProbeTest {
     }
 
     @Test public void missingClientIsNullAndListenerCloses() {
-        VmProbe probe = new VmProbe(Thread.currentThread(),null);
+        VmProbe probe = new VmProbe(Thread.currentThread(),null,true);
         Map<String,Object> data = new HashMap<>();
         probe.finish(data,1);
         assertTrue(data.containsKey("clientAllocatedBytesPerSecond"));

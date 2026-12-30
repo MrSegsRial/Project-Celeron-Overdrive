@@ -62,11 +62,27 @@ public final class PatchRegistry {
         entries.put(p.id, new Entry(p, state, reason));
     }
 
+    // G6 pre1 supplies deltas for these two classes. Lookup at transform time
+    // because LaunchWrapper can add tweakers after our core plugin starts.
+    static boolean optiFineOverlap(String name, ClassLoader loader) {
+        String delta;
+        if ("net.minecraft.client.renderer.BlockModelRenderer".equals(name)) delta="bvo";
+        else if ("net.minecraft.client.particle.ParticleManager".equals(name)) delta="btg";
+        else return false;
+        return loader.getResource("optifine/OptiFineClassTransformer.class") != null
+                && loader.getResource("patch/"+delta+".class.xdelta") != null;
+    }
+
     public synchronized byte[] transform(String name, byte[] input) {
         List<Patch> matching = targets.get(name);
         if (matching == null || input == null) return input;
         for (Patch p : matching) {
             try {
+                if (p.engine==Engine.SPECTRE && optiFineOverlap(name, getClass().getClassLoader())) {
+                    record(p, State.SKIPPED, "OptiFine delta for "+name);
+                    Bootstrap.LOG.info("Skipping {} due to OptiFine delta for {}", p.id, name);
+                    continue;
+                }
                 byte[] result = p.verifiedTransform(input);
                 if (result == null) {
                     record(p, State.SKIPPED, "incompatible target or overlapping change");

@@ -13,9 +13,11 @@ final class VmProbe implements NotificationListener {
     private final Series pauses = new Series(256);
     private final long since = ManagementFactory.getRuntimeMXBean().getUptime();
     private final Long serverId, clientId, serverBytes, clientBytes;
+    final HeapWatch heap;
     private boolean closed;
 
-    VmProbe(Thread server, Thread client) {
+    VmProbe(Thread server, Thread client, boolean heapWatch) {
+        heap=heapWatch ? new HeapWatch() : null;
         serverId = server == null ? null : server.getId();
         clientId = client == null ? null : client.getId();
         serverBytes = bytes(serverId);
@@ -58,8 +60,12 @@ final class VmProbe implements NotificationListener {
     @Override public synchronized void handleNotification(Notification event, Object ignored) {
         if (closed || !GarbageCollectionNotificationInfo.GARBAGE_COLLECTION_NOTIFICATION.equals(event.getType())) return;
         try {
-            com.sun.management.GcInfo info = GarbageCollectionNotificationInfo.from((CompositeData) event.getUserData()).getGcInfo();
-            if (info.getStartTime() >= since) pauses.add(info.getDuration() * 1000000L);
+            GarbageCollectionNotificationInfo gc = GarbageCollectionNotificationInfo.from((CompositeData)event.getUserData());
+            com.sun.management.GcInfo info = gc.getGcInfo();
+            if (info.getStartTime() >= since) {
+                pauses.add(info.getDuration() * 1000000L);
+                if (heap!=null) heap.pause(info.getDuration(),gc.getGcAction(),info.getMemoryUsageAfterGc());
+            }
         } catch (RuntimeException | LinkageError unavailable) { /* unsupported JVM payload */ }
     }
 
@@ -73,6 +79,7 @@ final class VmProbe implements NotificationListener {
         data.put("clientAllocatedBytesPerSecond", rate(bytes(clientId),clientBytes,seconds));
         synchronized (this) {
             closed = true;
+            data.put("heapWatch",heap==null ? null : heap.result());
             data.put("gcPauseNotificationsSupported", !sources.isEmpty());
             data.put("gcPauses", pauses.snapshot(false));
         }
