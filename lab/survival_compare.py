@@ -12,7 +12,7 @@ def compare(folder):
         cases[name[0]][name[1:]]=r
     if set(cases)!=set('ABC') or len({tuple(sorted(c)) for c in cases.values()})!=1:
         raise ValueError('match A/B/C trials before comparison')
-    print('## '+folder.name.title()+'\n')
+    print('## '+('OptiFine' if folder.name=='optifine' else folder.name.title())+'\n')
     print(f"{len(cases['A'])} launches per case. Each column gives the median of per-launch results. "
           'Differences use unrounded medians. Positive means a larger value.\n')
     print('| Metric | A control | B PHANTOM | C SURVIVAL | C vs A | C vs B |')

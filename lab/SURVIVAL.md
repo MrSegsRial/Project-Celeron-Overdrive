@@ -46,3 +46,5 @@ jfr print --stack-depth 32 --events jdk.ExecutionSample,jdk.ObjectAllocationInNe
 ```
 
 The reader counts the innermost matching package on sampled stacks for the two game threads over the entire JVM lifetime, including startup. New-TLAB events sample allocations at buffer refills. Outside-TLAB events cover allocations made outside a thread-local buffer. Both are biased toward specific allocation patterns. A missing prefix can reflect sampling or inlining. Other threads, GPU work and native allocations are outside these histograms.
+
+In this Java 8 recording, thread 1 kept its original JFR name `main` even when the game’s log named it Client thread. The reader keeps the recorded thread name. If a comparison fails, preserve the rejected JSON, GC file and stdout separately before repeating with the same input files. Never mix results with different observer hashes. If a rebuild changes lab timestamps, keep using the saved observer from the beginning of that series or start a new series.

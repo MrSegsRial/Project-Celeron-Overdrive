@@ -66,7 +66,7 @@ These targets are client-only on 1.12.2 Forge 14.23.5.2859. Each has its own pat
 
 ## SURVIVAL runtime matrix
 
-See the [2859 test matrix](survival.md). A visible OptiFine transformer and the corresponding class delta veto the block model or particle patch before any rewrite. These checks cover the G6 pre1 paths `patch/bvo.class.xdelta` and `patch/btg.class.xdelta`. Strict method verification still applies to other targets. This is a precaution against renderer overlap, not a guarantee about later bytecode edits.
+See the [2859 test matrix](survival.md). A visible OptiFine transformer and the corresponding class delta veto the block model or particle patch before any rewrite. These checks cover the G6 pre1 paths `patch/bvo.class.xdelta` and `patch/btg.class.xdelta`. Strict method verification still applies to other targets. Later bytecode edits remain outside this guard.
 
 ## Historical 2860 runtime matrix through PHANTOM
 

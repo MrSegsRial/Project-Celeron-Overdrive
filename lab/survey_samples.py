@@ -19,7 +19,7 @@ def digest(lines):
         match=re.match(r'    ([\w.$]+)\(',line)
         if match: frames.append(match[1])
         if line.startswith('}'):
-            if thread in ('Server thread','Client thread'):
+            if thread in ('Server thread','Client thread','main'):
                 owner=next((f for f in frames if f.startswith(roots)),None)
                 counts[thread+' / '+event][owner or '(unattributed)']+=1
             event=None

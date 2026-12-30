@@ -50,6 +50,12 @@ All recorded windows had active lanes and matching fuel, transfer, output, state
 
 In all nine server launches Forge attributed 23 or 25 cascading loads to HBM in dimension 0, from 15 or 16 distinct source chunks. The most distant recorded offsets reached two chunks along an axis. The raw JSON records offsets as dimension followed by destination minus source coordinates. The control reproduces this behavior. Warning count is not a timer, and variation at a fixed seed limits throughput comparisons. The measured load rate includes fresh generation and other startup work. No generation order, random source, structure placement or log behavior changed. Any fix requires tracing an individual generator on a disposable copy and comparing generated structures before and after.
 
+### OptiFine G6 pre1
+
+In the matched series the median FPS values were 23.83, 24.60 and 25.45 for A, B and C. Median frame p95 was 60.37, 56.09 and 51.77 ms. SURVIVAL took 5.4% longer to reach the menu than A and client allocation per second was 1.5% higher. The apparent frame improvement is sensitive to the mismatched trial described below. Substituting the excluded attempt for the matched retry gives 22.54 FPS and a 61.99 ms p95 for C, reversing both comparisons against A. No reliable OptiFine speedup is established.
+
+Every matched OptiFine run logged 409 HBM texture metadata errors. Every standard client run logged zero of that message. All 18 matched clients recorded the same debug-overlay overwrite conflict. No tested run reported InvalidInjectionException, InjectionError or Mixin apply failed in captured stdout. These are observations of these specific configurations. They do not certify visual correctness. No OptiFine binary is included in this project.
+
 ## Optional diagnostics and compatibility checks
 
 Two [standalone dedicated-server exports](survival/diagnostics/) on Forge 2859 and a 1,536 MiB heap recorded six samples on timed completion and three on manual stop. Both reported unavailable post-GC bytes with no in-window collection. The server ran without content mods, accepted commands and shut down normally.
@@ -63,3 +69,34 @@ HEAPWATCH collected ten readings in ten seconds. Its one 84 ms notification agre
 With the standard pack the median launch averaged 25.24 FPS without Overdrive, 23.23 with PHANTOM and 23.97 with SURVIVAL. Median p95 frame time was 55.62, 59.84 and 59.67 ms. SURVIVAL was 5.0% slower by FPS and had 7.3% worse p95 versus A, with 60 intervals over 50 ms versus 38. The median p99 rose from 79.37 to 123.86 ms. C3 had 164 intervals over 50 ms. A 360-interval p99 depends on the fourth slowest interval. The short samples and shared software renderer limit attribution. Keep the regression visible until longer physical runs resolve it.
 
 Client process peak RSS fell by 34.47 MiB relative to A, short of the 100 MB target. GC p95 fell 18.2% including startup. Less time in the tail of full-process GC measurements did not translate into better in-world frame tails. A dedicated server can run this mod without requiring a client installation.
+
+## Changes declined or deferred
+
+| Investigation | Decision and evidence |
+|---|---|
+| SPECTRE II | No new render traversal rewrite. Inspection found repeated EnumFacing array reads in RenderGlobal.func_174970_a. The installed renderer stack already transforms RenderGlobal. Neither call frequency nor final ownership warrants a second traversal implementation. |
+| CHUNKFLOW | No client queue budget. Teleport and startup produced bursts, but the fixture does not identify mesh rebuild time separately from GC and integrated world loading. Deferring arbitrary work risks missing sections or stale lighting. |
+| ATLAS | No texture downscaling, atlas replacement or model eviction. The first standard control collected 18,162 sprites, created an 8192×8192 atlas and reported 8,662 background bakes. A single full RGBA8 level at those dimensions is 256 MiB by arithmetic, not a measured resident-memory saving. VintageFix is already managing resources. Additional eviction needs reload and visual equivalence tests. |
+| FORGEHEART II | VintageFix's first standard control attributed 1.313 s to AE2, 947.6 ms to HBM and 226.5 ms to OpenComputers during dynamic model bake events. Those are startup costs. The separate idle scene cannot justify a machine tick change. Ender IO was excluded by request. |
+| Particle control | Kept the existing exact-class ambient water-mote cap off by default. No general particle throttle. The survey had no active particles and OptiFine touched the queue target. Combat and machine effects were left alone. |
+| WORLDKEEPER | Record cross-chunk loads. Do not suppress warnings, alter random draws or move generation off the main thread. |
+
+## Physical acceptance checklist
+
+1. Verify the JAR hash, back up the pack and create throwaway copies of a representative world. Use a clean non-OptiFine baseline first. Keep the existing renderer configuration fixed within each comparison.
+2. On the N5030 use view distance 8. Run the same powered factory and compare a control with server-only SAFE. Check energy, outputs, inventories, transport, chunk borders and reload behavior before judging MSPT. A heavily loaded server may still miss 20 TPS.
+3. On the N4020 use Java 8u513 x64, distance 6 and at most 2048 MiB heap. Compare no client mod, diagnostics only and SAFE. Repeat with G6 pre1 as a separate series. Inspect the HBM models, particle feedback, debug overlay and chunk seams. Track Windows working set, swap pressure and driver behavior. Linux RSS fields are unavailable on Windows.
+4. Alternate order. After five minutes of warm-up collect three recordings of the same route for at least 60 seconds each. Compare frame tails, visible hitches and memory pressure. Leave sampling and HEAPWATCH off during timing trials. Use the same external measurement method when the mod is absent.
+5. Remote multiplayer, shader packs, active AE2 networks, late-game HBM production, long-lived saves, real Windows audio/assets and hardware stability remain unverified. Do not promote a stable release until both machines have been tested.
+
+## Profiling detail
+
+In [the independent JFR survey](survival/diagnostics/samples.json) Java 8 named client thread 1 `main` in the recording. Across startup and play, 2,615 execution samples on this thread included 110 innermost matching frames in the texture stitcher's slot routine, 95 in HBM's Wavefront OBJ loader and 92 in the texture sprite routine. Of 101 new-TLAB samples on this thread, 15 matched the vanilla renderer namespace, 17 HBM and 7 AE2. The integrated server had 578 execution samples, with 45 matching HBM DungeonToolbox.generateOre and 16 AE2 CompassService.updateArea. Ore generation costs are a lead for investigation. The samples do not identify the generator responsible for the cascade warnings. No new patch follows from these counts alone.
+
+The label is the innermost matching package among the configured prefixes at a maximum of 32 frames. It is not necessarily the executing method. Execution samples, allocation-buffer refills, stack captures and direct counters have different denominators. The raw JFR is private because it can include environment and process data. The JSON, GC log, stack summaries and extraction command are supplied.
+
+## Verification
+
+The [24 Java tests](survival/junit.json) passed on a clean offline Gradle build. The rebuilt JAR matched the tested artifact byte for byte. SHA-256 is `e0a4928fb1c79a49742370c0a317f68119b92f56ab3398d6d9e18aa1ac949791`. The laboratory classes are compiled separately. All pack inputs and the client observer were checked against the recorded hashes.
+
+The [first OptiFine C3 attempt](survival/excluded/C3.json) completed with 145 client tiles instead of 166. The comparison rejected it before calculating medians. It averaged 22.4 FPS. Its JSON and GC log are retained under `excluded/`. The retry used the original observer bytes and identical settings after the planned series. A different final loaded count is not evidence of tile loss. The observer counts only loaded client-side tiles. The reason for the discrepancy remains unknown.

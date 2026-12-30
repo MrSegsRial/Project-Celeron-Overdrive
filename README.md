@@ -4,7 +4,7 @@
 
 This standalone client and server mod reduces temporary arrays in verified direction and lighting queries. WATCHDOG records frame intervals, server ticks and JVM activity. The optional HEAPWATCH extension adds sampled heap peaks and post-collection measurements. No gameplay updates are skipped.
 
-See the [pack comparison and compatibility notes](docs/survival.md) and [raw measurements](docs/survival/measurements.md). Forge 2860 experiments remain under [PHANTOM](docs/phantom.md) and [RECLAMATION](docs/benchmarks.md). The SURVIVAL patch guards require 2859.
+Start with server-only testing. The standard client had worse frame tails in the software-rendered lab. See the [pack comparison and compatibility notes](docs/survival.md) and [raw measurements](docs/survival/measurements.md). Forge 2860 experiments remain under [PHANTOM](docs/phantom.md) and [RECLAMATION](docs/benchmarks.md). The SURVIVAL patch guards require 2859.
 
 ## Install
 

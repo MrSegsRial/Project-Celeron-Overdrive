@@ -1,0 +1,145 @@
+{
+  "Server thread / jdk.ExecutionSample": {
+    "total": 578,
+    "top": {
+      "(unattributed)": 414,
+      "com.hbm.world.generator.DungeonToolbox.generateOre": 45,
+      "appeng.services.CompassService.updateArea": 16,
+      "appeng.core.worlddata.SpawnData.loadSpawnData": 16,
+      "appeng.worldgen.MeteoriteWorldGen.tryMeteorite": 11,
+      "com.hbm.tileentity.machine.TileEntityMachineElectricFurnace.func_73660_a": 9,
+      "com.hbm.world.feature.DepthDeposit.generate": 4,
+      "net.optifine.reflect.Reflector.callInt": 4,
+      "appeng.core.worlddata.SpawnData.writeSpawnData": 4,
+      "appeng.core.AppEng.serverAboutToStart": 3,
+      "appeng.core.worlddata.WorldData.onServerAboutToStart": 3,
+      "org.embeddedt.vintagefix.fastmap.FastMap.getKeyFor": 3
+    },
+    "byPrefix": {
+      "net.minecraft.client.renderer.": 0,
+      "net.minecraft.client.particle.": 0,
+      "appeng.": 75,
+      "com.hbm.": 72,
+      "meldexun.": 3,
+      "org.embeddedt.": 6,
+      "net.optifine.": 6,
+      "dev.mrsegsrial.overdrive.": 2
+    }
+  },
+  "Server thread / jdk.ObjectAllocationInNewTLAB": {
+    "total": 14,
+    "top": {
+      "(unattributed)": 12,
+      "appeng.worldgen.MeteoriteWorldGen.tryMeteorite": 1,
+      "appeng.core.worlddata.SpawnData.loadSpawnData": 1
+    },
+    "byPrefix": {
+      "net.minecraft.client.renderer.": 0,
+      "net.minecraft.client.particle.": 0,
+      "appeng.": 2,
+      "com.hbm.": 0,
+      "meldexun.": 0,
+      "org.embeddedt.": 0,
+      "net.optifine.": 0,
+      "dev.mrsegsrial.overdrive.": 0
+    }
+  },
+  "Server thread / jdk.ObjectAllocationOutsideTLAB": {
+    "total": 8,
+    "top": {
+      "(unattributed)": 7,
+      "net.optifine.reflect.Reflector.callInt": 1
+    },
+    "byPrefix": {
+      "net.minecraft.client.renderer.": 0,
+      "net.minecraft.client.particle.": 0,
+      "appeng.": 0,
+      "com.hbm.": 0,
+      "meldexun.": 0,
+      "org.embeddedt.": 0,
+      "net.optifine.": 1,
+      "dev.mrsegsrial.overdrive.": 0
+    }
+  },
+  "main / jdk.ExecutionSample": {
+    "total": 2615,
+    "top": {
+      "(unattributed)": 1303,
+      "net.minecraft.client.renderer.texture.Stitcher$Slot.func_94182_a": 110,
+      "com.hbm.hfr.render.loader.HFRWavefrontObject.loadObjModel": 95,
+      "net.minecraft.client.renderer.texture.TextureAtlasSprite.func_188539_a": 92,
+      "com.hbm.forgefluid.ModForgeFluids.init": 74,
+      "appeng.core.Registration.preInitialize": 71,
+      "com.hbm.main.MainRegistry.preInit": 66,
+      "meldexun.asmutil2.ClassVisitorClassTransformer.transformOrNull": 43,
+      "com.hbm.hfr.render.loader.HFRWavefrontObject.parseFace": 41,
+      "com.hbm.hfr.render.loader.HFRWavefrontObject.isValidFace_V_VT_VN_Line": 32,
+      "com.hbm.main.ClientProxy.registerRenderInfo": 26,
+      "com.hbm.lib.HbmWorld.initWorldGen": 24
+    },
+    "byPrefix": {
+      "net.minecraft.client.renderer.": 364,
+      "net.minecraft.client.particle.": 2,
+      "appeng.": 176,
+      "com.hbm.": 572,
+      "meldexun.": 83,
+      "org.embeddedt.": 73,
+      "net.optifine.": 37,
+      "dev.mrsegsrial.overdrive.": 5
+    }
+  },
+  "main / jdk.ObjectAllocationInNewTLAB": {
+    "total": 101,
+    "top": {
+      "(unattributed)": 50,
+      "com.hbm.forgefluid.ModForgeFluids.init": 3,
+      "com.hbm.main.MainRegistry.preInit": 3,
+      "appeng.core.Registration.preInitialize": 3,
+      "net.minecraft.client.renderer.texture.TextureMap.checkEmissive": 3,
+      "net.minecraft.client.renderer.texture.TextureMap.func_110571_b": 3,
+      "net.minecraft.client.renderer.texture.Stitcher$Slot.func_94182_a": 3,
+      "meldexun.asmutil2.ClassVisitorClassTransformer.transformOrNull": 2,
+      "com.hbm.hfr.render.loader.HFRWavefrontObject.loadObjModel": 2,
+      "net.minecraft.client.renderer.texture.TextureUtil.func_177053_a": 2,
+      "net.optifine.reflect.Reflector.call": 2,
+      "net.optifine.reflect.Reflector.newInstance": 2
+    },
+    "byPrefix": {
+      "net.minecraft.client.renderer.": 15,
+      "net.minecraft.client.particle.": 0,
+      "appeng.": 7,
+      "com.hbm.": 17,
+      "meldexun.": 2,
+      "org.embeddedt.": 5,
+      "net.optifine.": 5,
+      "dev.mrsegsrial.overdrive.": 0
+    }
+  },
+  "main / jdk.ObjectAllocationOutsideTLAB": {
+    "total": 45,
+    "top": {
+      "(unattributed)": 20,
+      "com.hbm.main.CraftingManager.addRecipeAuto": 3,
+      "meldexun.asmutil2.ClassVisitorClassTransformer.transformOrNull": 2,
+      "com.hbm.forgefluid.ModForgeFluids.init": 2,
+      "appeng.core.Registration.preInitialize": 2,
+      "org.embeddedt.vintagefix.core.VintageFixCore.getSetupClass": 1,
+      "org.embeddedt.vintagefix.dynamicresources.helpers.DefaultPackAdapter.walkFileSystems": 1,
+      "com.hbm.main.MainRegistry.preInit": 1,
+      "com.hbm.items.ModItems.preInit": 1,
+      "com.hbm.main.ClientProxy.registerRenderInfo": 1,
+      "com.hbm.render.item.ItemRenderLibrary.init": 1,
+      "com.hbm.hfr.render.loader.HFRWavefrontObject.parseTextureCoordinate": 1
+    },
+    "byPrefix": {
+      "net.minecraft.client.renderer.": 5,
+      "net.minecraft.client.particle.": 0,
+      "appeng.": 4,
+      "com.hbm.": 12,
+      "meldexun.": 2,
+      "org.embeddedt.": 2,
+      "net.optifine.": 0,
+      "dev.mrsegsrial.overdrive.": 0
+    }
+  }
+}

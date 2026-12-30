@@ -1,0 +1,53 @@
+{
+  "passed": 24,
+  "failed": 0,
+  "skipped": 0,
+  "classes": {
+    "dev.mrsegsrial.overdrive.AdaptersTest": [
+      "onlyExactEnabledVersionInstantiates",
+      "samplingIsOptInAndBounded"
+    ],
+    "dev.mrsegsrial.overdrive.client.MoteBudgetTest": [
+      "limitResetsAndOtherEffectsAlwaysPass",
+      "gradualRecoveryAndDeadBand"
+    ],
+    "dev.mrsegsrial.overdrive.core.EnumReadsTest": [
+      "rendererOnlyChangesEnumReadAndLeavesBoundsCodeIntact",
+      "privateSnapshotPreservesOrderEarlyExitAndPublicDefensiveCopies",
+      "everyNewPatchHasAnIndependentVeto",
+      "rejectUnpatchedVanillaInsteadOfGuessingForgeShape"
+    ],
+    "dev.mrsegsrial.overdrive.core.FacingPatchTest": [
+      "compareActualVanillaImplementations",
+      "malformedOrMissingTargetsRetainInput",
+      "profilesAndPerPatchOverride",
+      "overlapSkipsOnlyChangedMethod"
+    ],
+    "dev.mrsegsrial.overdrive.core.OverlapTest": [
+      "onlySkipKnownOptiFineTargetsWithDelta"
+    ],
+    "dev.mrsegsrial.overdrive.core.ParticlePatchTest": [
+      "requiresExplicitOptInEvenWithOldConfig",
+      "onlyAcceptForgeQueueAndRejectDoublePatch"
+    ],
+    "dev.mrsegsrial.overdrive.watchdog.HeapWatchTest": [
+      "timeGateAndGcAggregation",
+      "noMissingPoolIsReportedAsZero"
+    ],
+    "dev.mrsegsrial.overdrive.watchdog.RenderStatsTest": [
+      "missingCountersAndIntervalDeltas"
+    ],
+    "dev.mrsegsrial.overdrive.watchdog.SamplerTest": [
+      "updateFramesTakePriorityOverGenericCalls"
+    ],
+    "dev.mrsegsrial.overdrive.watchdog.SeriesTest": [
+      "unsupportedOrResetGcIsUnavailable",
+      "recentWindowAndFullRunHaveDifferentMeans",
+      "percentilesAreNearestRank"
+    ],
+    "dev.mrsegsrial.overdrive.watchdog.VmProbeTest": [
+      "threadRatesHandleMissingAndResetCounters",
+      "missingClientIsNullAndListenerCloses"
+    ]
+  }
+}
