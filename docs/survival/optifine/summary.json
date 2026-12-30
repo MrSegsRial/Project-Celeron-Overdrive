@@ -1,0 +1,107 @@
+{
+  "A1": {
+    "startupMs": 106895,
+    "peakRssBytes": 2205257728,
+    "gc": {
+      "eventsPerSecond": 0.503298281404135,
+      "count": 76,
+      "totalMs": 16305.4646,
+      "pauseMs": {
+        "mean": 214.54558684210525,
+        "maximum": 2599.4265,
+        "p50": 68.497,
+        "p95": 846.0587,
+        "p99": 2599.4265
+      },
+      "peakBeforeGcBytes": 1056001024,
+      "lastAfterGcBytes": 527720448,
+      "lastAfterFullGcBytes": 527720448
+    },
+    "cascadeWarnings": 23,
+    "worldReadyMs": 130065,
+    "entities": 1,
+    "tiles": 166,
+    "framesOver50ms": 45,
+    "fps": 23.82795784105837,
+    "frameMs": {
+      "mean": 41.967507525,
+      "maximum": 150.929962,
+      "p50": 39.025393,
+      "p95": 60.371356,
+      "p99": 107.228475
+    },
+    "clientBytesPerSecond": 1799803.493730753,
+    "peakHeapBytes": 1045841232,
+    "peakCommittedBytes": 1355808768
+  },
+  "B1": {
+    "startupMs": 123157,
+    "peakRssBytes": 2191085568,
+    "gc": {
+      "eventsPerSecond": 0.5079334365325078,
+      "count": 85,
+      "totalMs": 18148.7866,
+      "pauseMs": {
+        "mean": 213.51513647058823,
+        "maximum": 2465.0622000000003,
+        "p50": 71.2651,
+        "p95": 1386.0217,
+        "p99": 2465.0622000000003
+      },
+      "peakBeforeGcBytes": 1030927360,
+      "lastAfterGcBytes": 530099200,
+      "lastAfterFullGcBytes": 530099200
+    },
+    "cascadeWarnings": 25,
+    "worldReadyMs": 145836,
+    "entities": 1,
+    "tiles": 166,
+    "framesOver50ms": 45,
+    "fps": 24.597150210580384,
+    "frameMs": {
+      "mean": 40.6551162,
+      "maximum": 83.067101,
+      "p50": 39.44583,
+      "p95": 56.092197,
+      "p99": 79.766147
+    },
+    "clientBytesPerSecond": 1659431.4340633412,
+    "peakHeapBytes": 855783616,
+    "peakCommittedBytes": 1314914304
+  },
+  "C1": {
+    "startupMs": 117221,
+    "peakRssBytes": 2183331840,
+    "gc": {
+      "eventsPerSecond": 0.5167372454123815,
+      "count": 83,
+      "totalMs": 18096.2127,
+      "pauseMs": {
+        "mean": 218.0266590361446,
+        "maximum": 2399.2471,
+        "p50": 71.472,
+        "p95": 870.3551,
+        "p99": 2399.2471
+      },
+      "peakBeforeGcBytes": 1012798464,
+      "lastAfterGcBytes": 531401728,
+      "lastAfterFullGcBytes": 531401728
+    },
+    "cascadeWarnings": 25,
+    "worldReadyMs": 137591,
+    "entities": 1,
+    "tiles": 166,
+    "framesOver50ms": 89,
+    "fps": 22.53780900439324,
+    "frameMs": {
+      "mean": 44.36988528055556,
+      "maximum": 96.07179,
+      "p50": 42.084152,
+      "p95": 61.989265,
+      "p99": 81.02549
+    },
+    "clientBytesPerSecond": 1576134.0929032317,
+    "peakHeapBytes": 887513936,
+    "peakCommittedBytes": 1410334720
+  }
+}
