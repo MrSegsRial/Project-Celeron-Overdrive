@@ -37,3 +37,15 @@ The [manifest](survival/pack.json) pins filenames, sizes and SHA-256. The 16 ser
 | OptiFine G6 pre1 | Separate client track only. OptiFine tweaker precedes MixinTweaker, Nothirium and RenderLib in the observed call sequence. An OptiFine compatibility warning logs at FATAL level in the control but the client continues. HBM texture metadata errors require manual review. |
 
 The Overdrive core plugin requests sorting index 1101. Class fingerprints or instruction checks validate the bytes received. Tweak invocation order does not prove final transformation order. Matching OptiFine deltas veto the corresponding SPECTRE targets even if a later rewrite would be invisible at verification time.
+
+## Server findings
+
+Across nine separate launches the 1,000-lane stage used a median 10,446 KiB/tick for the control, 10,611 for PHANTOM and 6,541 for SURVIVAL. This is a reduction of 37.4% against the control and 38.4% against PHANTOM. Measured server-thread throughput fell from 57.85 to 40.37 MiB/s despite more ticks completed per second. The 100- and 500-lane reductions per tick against the control were 26.8% and 30.4%.
+
+The 1,000-lane median of mean tick times was 167.78, 170.31 and 156.73 ms respectively. Median TPS rose from 5.70 to 6.18 against the control. This fixture still misses a 50 ms tick budget by a wide margin. The p95 tick time improved against A but was 4.1% worse than B. The median run's GC p95 was 20.6% below A, heavily influenced by startup. Process RSS was 4.24 MiB higher than A. There is no 100 MB process-memory win. Synchronized lamp updates make this a favorable workload for the two light propagation changes. The experiment cannot attribute the full effect to either method individually.
+
+All recorded windows had active lanes and matching fuel, transfer, output, state and light checks. The final snapshot had 100 ingots, 14,400 transfers, 1,000 coal, inventory and progress hash `93bd3f18351c9e55` and light hash `5f52a2fead168581`. These checks cover the observed slices. They cannot prove save safety in every world or correct operation of every mod.
+
+### WORLDKEEPER
+
+In all nine server launches Forge attributed 23 or 25 cascading loads to HBM in dimension 0, from 15 or 16 distinct source chunks. The most distant recorded offsets reached two chunks along an axis. The raw JSON records offsets as dimension followed by destination minus source coordinates. The control reproduces this behavior. Warning count is not a timer, and variation at a fixed seed limits throughput comparisons. The measured load rate includes fresh generation and other startup work. No generation order, random source, structure placement or log behavior changed. Any fix requires tracing an individual generator on a disposable copy and comparing generated structures before and after.
